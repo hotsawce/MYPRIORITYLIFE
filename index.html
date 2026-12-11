@@ -36,6 +36,7 @@ a{color:inherit}
 .btn.ghost{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
 .btn.ghost:hover{background:rgba(255,255,255,.18)}
 .btn.dark{background:var(--ink);color:#fff}
+.btn.ghostd{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.btn.ghostd:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
 :focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:8px}
 .lede{font-size:clamp(17px,1.5vw,20px);color:var(--mute);max-width:60ch}
 .kicker{font:600 15px Inter,sans-serif;color:var(--pri);margin-bottom:18px;display:flex;align-items:center;gap:10px}
@@ -430,7 +431,7 @@ footer .legal{padding-top:30px;font-size:12.5px;line-height:1.7;color:rgba(255,2
         <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span><b>Day-one and graded plans.</b> Options even with diabetes, COPD or a past heart event.</span></li>
         <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span><b>Paid fast to your family.</b> Claims typically settle within days, not months.</span></li>
       </ul>
-      <a class="btn dark rv d4" href="#quote">Price final expense <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <div class="rv d4" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn dark" href="#quote">Price final expense <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghostd" href="/final-expense/">Full final expense guide</a></div>
     </div>
     <div class="vis rv s">
       <div class="cap"><span>Approval checklist</span><span>No exam</span></div>
@@ -457,7 +458,7 @@ footer .legal{padding-top:30px;font-size:12.5px;line-height:1.7;color:rgba(255,2
         <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span><b>Policy loans.</b> Access your cash for any reason, on your terms.</span></li>
         <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span><b>Legacy and estate planning.</b> A tax-free benefit for the people you love.</span></li>
       </ul>
-      <a class="btn dark rv d4" href="#quote">Price whole life <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <div class="rv d4" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn dark" href="#quote">Price whole life <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghostd" href="/whole-life/">Full whole life guide</a></div>
     </div>
     <div class="vis rv s">
       <div class="cap"><span>Cash value over time</span><span>Illustrative</span></div>
@@ -486,7 +487,7 @@ footer .legal{padding-top:30px;font-size:12.5px;line-height:1.7;color:rgba(255,2
         <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span><b>Living benefits.</b> Many policies pay out early for chronic or critical illness.</span></li>
         <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span><b>Designed for you.</b> We build each illustration across multiple carriers to compare caps and costs.</span></li>
       </ul>
-      <a class="btn dark rv d4" href="#quote">See an IUL illustration <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <div class="rv d4" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn dark" href="#quote">See an IUL illustration <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghostd" href="/iul/">Full IUL guide</a></div>
     </div>
     <div class="vis rv s">
       <div class="cap"><span>Index year vs. your credit</span><span>Illustrative</span></div>
@@ -509,7 +510,7 @@ footer .legal{padding-top:30px;font-size:12.5px;line-height:1.7;color:rgba(255,2
         <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span><b>Return of premium options.</b> Get your premiums back if you outlive the term.</span></li>
         <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span><b>Convertible.</b> Switch to permanent coverage without a new exam.</span></li>
       </ul>
-      <a class="btn dark rv d4" href="#quote">Price term life <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <div class="rv d4" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn dark" href="#quote">Price term life <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghostd" href="/term/">Full term life guide</a></div>
     </div>
     <div class="vis rv s">
       <div class="cap"><span>Your protection window</span><span>Illustrative</span></div>
@@ -646,7 +647,7 @@ footer .legal{padding-top:30px;font-size:12.5px;line-height:1.7;color:rgba(255,2
         <a class="brand" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#ff5a36"/><path d="M11 25V9h7.2c3.6 0 5.8 2 5.8 5.1s-2.2 5.1-5.8 5.1H14.6" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>My Priority Life</a>
         <p style="max-width:34ch">An independent life insurance brokerage serving families in all 50 states.</p>
       </div>
-      <div><h4>Coverage</h4><ul><li><a href="#final-expense">Final expense</a></li><li><a href="#whole-life">Whole life</a></li><li><a href="#iul">Indexed universal life</a></li><li><a href="#term">Term life</a></li><li><a href="#review">Free policy review</a></li></ul></div>
+      <div><h4>Coverage</h4><ul><li><a href="/final-expense/">Final expense</a></li><li><a href="/whole-life/">Whole life</a></li><li><a href="/iul/">Indexed universal life</a></li><li><a href="/term/">Term life</a></li><li><a href="/riders/">Riders and living benefits</a></li><li><a href="#review">Free policy review</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="#how">How it works</a></li><li><a href="#why">Why a brokerage</a></li><li><a href="#carriers">Carriers</a></li><li><a href="#faq">FAQ</a></li></ul></div>
       <div><h4>Get started</h4><ul><li><a href="#quote">Free quote</a></li><li><a href="#quote">Talk to an advisor</a></li><li><a href="tel:+16175453441">(617) 545-3441</a></li></ul></div>
     </div>
@@ -714,7 +715,7 @@ const iul=$('#iulchart'); const yrs=[12,-8,18,6,-15,22,9,-4,14,10]; const cap=11
 const bw=400/yrs.length, zero=150;
 iul.innerHTML=yrs.map((v,i)=>{const h=Math.abs(v)*4.4, x=i*bw+6, cr=Math.max(0,Math.min(v,cap)), ch=cr*4.4;
  return `<rect x="${x}" y="${v>0?zero-h:zero}" width="${bw/2-6}" height="${h}" rx="4" fill="rgba(255,255,255,.22)" class="fade" style="transition-delay:${.3+i*.06}s"/>`+
- `<rect x="${x+bw/2-4}" y="${zero-ch}" width="${bw/2-6}" height="${Math.max(ch,3)}" rx="4" fill="${cr?'#8f9cff':'#ff5a36'}" class="fade" style="transition-delay:${.6+i*.06}s"/>`}).join('')+
+ `<rect x="${x+bw/2-4}" y="${zero-Math.max(ch,4)-1}" width="${bw/2-6}" height="${Math.max(ch,4)}" rx="4" fill="${cr?'#8f9cff':'#ff5a36'}" class="fade" style="transition-delay:${.6+i*.06}s"/>`}).join('')+
  `<line x1="0" y1="${zero}" x2="400" y2="${zero}" stroke="#ff5a36" stroke-width="2" class="draw" style="--len:400"/><text x="400" y="${zero+20}" text-anchor="end" fill="#ff8a6e" font-size="12" class="fade">0% floor</text>`;
 
 /* hero engine */
