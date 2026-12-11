@@ -6,7 +6,8 @@ Marketing site for **My Priority Life**, Josh's independent life insurance broke
 - The site should make the agency look like an established company with a real brand, not a solo agent's page. Don't put Josh personally front and center.
 - It should feel modern, sleek and sharp, drawing on top-tier sites. **No basic or default UI.** Act as an expert designer.
 - Use scroll-triggered motion: elements slide, fade and fill the space as you scroll.
-- Cover four products, each with its own section on the page, linked from the nav and the cards: final expense whole life, whole life, indexed universal life (IUL) and term.
+- Cover four products, each with its own section on the homepage, linked from the nav and the cards: final expense whole life, whole life, indexed universal life (IUL) and term. Each also has an in-depth page (see Product pages).
+- Interactive charts and calculators are welcome ("embellish it a little"), always labeled hypothetical. Chart bars must sit just above a 0% floor line, never dip below it.
 - Position it as a brokerage with 40+ carriers, "all the biggest names", and show a carrier logo strip near the bottom using Family First Life's carrier lineup.
 - Trust stats: licensed in all 50 states, 10+ years in business, 10,000+ clients helped, $100M+ coverage placed. These are placeholders Josh approved.
 - Inspiration: woodagencylife.com (he likes it). His old site, joshuadubin.onyxverifiedagent.com, is the look to avoid.
@@ -15,7 +16,7 @@ Marketing site for **My Priority Life**, Josh's independent life insurance broke
 ## Files
 | File | What it is |
 |---|---|
-| `index.html` | The entire site: HTML, CSS (in `<style>`) and JS (one `<script>` at the end of body). No build step, no dependencies besides Google Fonts. |
+| `index.html` | The homepage: HTML, CSS (in `<style>`) and JS (one `<script>` at the end of body). No build step, no dependencies besides Google Fonts. |
 | `iul/`, `whole-life/`, `final-expense/`, `term/`, `riders/` | In-depth product pages (`index.html` each) with interactive charts/calculators, riders and FAQ. Linked from the homepage "Full guide" buttons and footer. |
 | `assets/pages.css` | Shared CSS for product pages (homepage styles + page components). |
 | `assets/site.js` | Shared JS for product pages: header, reveals, riders data `R` (rendered into `#ridergrid` filtered by `data-product`), and `window.MPL` (SVG line-chart engine `MPL.chart`, Play/Pause timeline `MPL.player`). |
@@ -60,18 +61,24 @@ Marketing site for **My Priority Life**, Josh's independent life insurance broke
    - `#term`: level coverage against a declining mortgage balance.
 7. **How it works (`#how`):** three steps with a progress line that fills.
 8. **Why a brokerage (`#why`):** bar comparison of a captive agent (1 carrier), a typical independent agent (5–10) and My Priority Life (40+).
-9. **Carriers (`#carriers`):** two-row marquee of 24 carriers from Family First Life's lineup, shown as styled wordmarks.
+9. **Free policy review (`#review`):** "Already covered? Let's make it better." Reviews existing policies for more coverage per dollar or living benefits, with an animated review card. Also has a ticker item, a footer link and a "Review my current policy" option in the quote form.
+10. **Carriers (`#carriers`):** two-row marquee of 24 carriers from Family First Life's lineup, shown as styled wordmarks.
    - Carriers: Mutual of Omaha, Transamerica, Americo, American Amicable, Aetna, Aflac, Corebridge, American National, Athene, Columbus Life, Ethos, F&G, Foresters, Global Atlantic, John Hancock, Lafayette Life, Liberty Bankers, Lincoln Financial, Nassau, National Life Group, North American, Royal Neighbors, United Home Life, SBLI.
    - The data lives in the `C` array in the script. To use real logos, add image files under `/logos/` and render `<img>` in place of the wordmarks.
-10. **FAQ (`#faq`):** six accordion questions, stored in the `faqs` array.
-11. **Quote (`#quote`):** phone CTA and a form (first and last name, phone, email, state, coverage interest).
+11. **FAQ (`#faq`):** six accordion questions, stored in the `faqs` array.
+12. **Quote (`#quote`):** phone CTA and a form (first and last name, phone, email, state, coverage interest).
     - The form currently only shows a thank-you message and sends nowhere.
-12. **Footer:** link columns, phone, compliance disclaimer, license/NPN placeholder and a large faded wordmark.
+    - Product sections (6) each have a "Full {product} guide" button to the product page.
+13. **Footer:** link columns, phone, compliance disclaimer, license/NPN placeholder and a large faded wordmark.
 
 ## Product pages (added 2026-12-11)
+Each is a static `index.html` that loads `/assets/pages.css` and `/assets/site.js`. Shared layout: dark hero with breadcrumb and chips, sticky "On this page" jump links, content bands, riders grid, FAQ, "Keep exploring" cards, CTA band, footer with full compliance disclaimer. Nav: Final expense, Whole life, IUL, Term life, Riders. The pages were generated by scripts that no longer exist, so edit the HTML directly.
 - IUL: growth/income chart with time slider, max cash vs max death benefit toggle, assumed credit 4-8% (default 6.5%; Josh mentioned ~7.4%, reachable on the slider), whole life overlay, income from 66-90; real S&P 500 2000-2024 returns vs IUL credits with cap slider and 0% floor (bars sit just above the floor line, per Josh). Model is simplified and labeled hypothetical.
 - Whole life: pay-to-65 / 20-pay / 10-pay, dividends and PUA toggles. Final expense: NFDA 2023 funeral cost calculator. Term: DIME needs calculator, term planner, ROP. Riders: full rider grid.
-- Family embrace video for the stats section: on hold (Josh, 2026-12-11).
+
+## Decisions and history
+- Family embrace video (real stock footage, playing on scroll near the stats section): on hold per Josh, 2026-12-11. Don't build it until he asks.
+- REJECTED: an Insurance Toolkits FEX Lite quoter embed (Josh: "looks god awful"). Don't re-propose it as-is. The `quoter-mockup` branch is abandoned.
 
 ## Content facts
 - Phone: (617) 545-3441, shown in the nav, the quote section and the footer.
@@ -79,11 +86,12 @@ Marketing site for **My Priority Life**, Josh's independent life insurance broke
 ## Open items
 - Josh's email, office hours, agency license/NPN numbers and a real logo.
 - Real carrier logo image files.
+- Privacy policy and terms pages.
 - Wire the quote form to a lead destination, most likely a GoHighLevel webhook. Cloudflare has no built-in form inbox.
 - Never invent testimonials, reviews, credentials or license numbers. Use labeled placeholders until Josh provides them.
 
 ## Editing workflow
-1. Edit `index.html`.
+1. Pull `main` first (other work also pushes to it), then edit `index.html` or the product page.
 2. Spot-check it: desktop at 1440px and mobile at 390px, with no horizontal overflow and no console errors.
 3. Commit and push to `main`. Cloudflare deploys automatically.
 4. Confirm the change is live at myprioritylife.com.
