@@ -16,6 +16,9 @@ Marketing site for **My Priority Life**, Josh's independent life insurance broke
 | File | What it is |
 |---|---|
 | `index.html` | The entire site: HTML, CSS (in `<style>`) and JS (one `<script>` at the end of body). No build step, no dependencies besides Google Fonts. |
+| `iul/`, `whole-life/`, `final-expense/`, `term/`, `riders/` | In-depth product pages (`index.html` each) with interactive charts/calculators, riders and FAQ. Linked from the homepage "Full guide" buttons and footer. |
+| `assets/pages.css` | Shared CSS for product pages (homepage styles + page components). |
+| `assets/site.js` | Shared JS for product pages: header, reveals, riders data `R` (rendered into `#ridergrid` filtered by `data-product`), and `window.MPL` (SVG line-chart engine `MPL.chart`, Play/Pause timeline `MPL.player`). |
 | `README.md` | Short repo description. |
 | `CLAUDE.md` | This brief. |
 
@@ -64,6 +67,11 @@ Marketing site for **My Priority Life**, Josh's independent life insurance broke
 11. **Quote (`#quote`):** phone CTA and a form (first and last name, phone, email, state, coverage interest).
     - The form currently only shows a thank-you message and sends nowhere.
 12. **Footer:** link columns, phone, compliance disclaimer, license/NPN placeholder and a large faded wordmark.
+
+## Product pages (added 2026-12-11)
+- IUL: growth/income chart with time slider, max cash vs max death benefit toggle, assumed credit 4-8% (default 6.5%; Josh mentioned ~7.4%, reachable on the slider), whole life overlay, income from 66-90; real S&P 500 2000-2024 returns vs IUL credits with cap slider and 0% floor (bars sit just above the floor line, per Josh). Model is simplified and labeled hypothetical.
+- Whole life: pay-to-65 / 20-pay / 10-pay, dividends and PUA toggles. Final expense: NFDA 2023 funeral cost calculator. Term: DIME needs calculator, term planner, ROP. Riders: full rider grid.
+- Family embrace video for the stats section: on hold (Josh, 2026-12-11).
 
 ## Content facts
 - Phone: (617) 545-3441, shown in the nav, the quote section and the footer.
