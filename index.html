@@ -201,6 +201,60 @@ header.solid{background:rgba(255,255,255,.86);backdrop-filter:saturate(1.6) blur
 .why .note{font-size:13px;color:var(--mute);margin-top:6px}
 @media(max-width:900px){.why .grid{grid-template-columns:minmax(0,1fr)}}
 
+/* policy review */
+.review{position:relative;background:var(--blue);color:#fff;padding:130px 0;overflow:hidden;isolation:isolate}
+.review::before{content:"";position:absolute;right:-260px;top:-220px;width:900px;height:900px;border-radius:50%;background:radial-gradient(closest-side,var(--glow) 0%,transparent 70%);z-index:-1}
+.review::after{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 80% 40%,#000 0%,transparent 65%);-webkit-mask-image:radial-gradient(ellipse at 80% 40%,#000 0%,transparent 65%)}
+.review .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,90px);align-items:center}
+.review .lede{color:rgba(255,255,255,.75);margin:24px 0 34px}
+.looks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:36px}
+.looks>div{padding:18px 18px 16px;border-radius:18px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);transition:background .4s,transform .5s var(--ease),opacity 1s var(--ease)}
+.looks>div:hover{background:rgba(255,255,255,.09);transform:translateY(-3px)}
+.looks svg{color:var(--coral);margin-bottom:12px}
+.looks b{display:block;font:700 17px "Schibsted Grotesk",sans-serif;letter-spacing:-.015em;margin-bottom:4px}
+.looks span{font-size:14px;color:rgba(255,255,255,.65);line-height:1.5}
+.review .ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.review .fine{font-size:12.5px;color:rgba(255,255,255,.5);margin-top:24px;max-width:58ch;line-height:1.6}
+.audit{position:relative;background:#fff;color:var(--ink);border-radius:28px;padding:26px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.15)}
+.audit .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.audit .top b{font:700 17px "Schibsted Grotesk",sans-serif}
+.astat{position:relative;font-size:13px;font-weight:600;color:var(--mute);height:20px;min-width:128px;text-align:right}
+.astat span{position:absolute;right:0;top:0;display:flex;align-items:center;gap:7px;white-space:nowrap;transition:opacity .5s,transform .5s var(--ease)}
+.astat i{width:8px;height:8px;border-radius:50%;background:#f5a524;animation:ping 1.4s infinite}
+.astat .done{opacity:0;transform:translateY(6px);color:#0d8a55}
+.astat .done i{background:#19c37d;animation:none}
+.audit.in .astat .run{opacity:0;transform:translateY(-6px);transition-delay:3s}
+.audit.in .astat .done{opacity:1;transform:none;transition-delay:3.1s}
+.audit .meta{font-size:13.5px;color:var(--mute);margin:6px 0 18px}
+.scan{padding:14px 16px;border-radius:16px;background:var(--tint);margin-bottom:10px}
+.scan .h{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:10px}
+.scan .h span:last-child{color:var(--mute);font-variant-numeric:tabular-nums}
+.scan .b{height:6px;border-radius:9px;background:#fff;overflow:hidden}
+.scan .b i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--blue),var(--coral));transition:width 2.4s cubic-bezier(.5,0,.3,1) .5s}
+.audit.in .scan .b i{width:100%}
+.arow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr);gap:12px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line);font-size:14.5px}
+.arow:last-of-type{border-bottom:0}
+.arow .k{color:var(--mute);font-size:13.5px}
+.arow .o{position:relative;justify-self:start;color:var(--mute);transition:opacity .6s}
+.arow .o::after{content:"";position:absolute;left:-2px;right:-2px;top:52%;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ease)}
+.arow .n{justify-self:start;display:inline-flex;align-items:center;gap:6px;padding:5px 11px 5px 8px;border-radius:999px;background:var(--coral);color:var(--onacc);font-weight:700;white-space:nowrap;opacity:0;transform:translateX(-14px);transition:opacity .6s,transform .7s var(--ease)}
+.audit.in .arow .o{opacity:.55}
+.audit.in .arow .o::after{transform:scaleX(1)}
+.audit.in .arow .n{opacity:1;transform:none}
+.audit.in .arow:nth-of-type(1) .o::after{transition-delay:2.9s}.audit.in .arow:nth-of-type(1) .n{transition-delay:3.05s}
+.audit.in .arow:nth-of-type(2) .o::after{transition-delay:3.15s}.audit.in .arow:nth-of-type(2) .n{transition-delay:3.3s}
+.audit.in .arow:nth-of-type(3) .o::after{transition-delay:3.4s}.audit.in .arow:nth-of-type(3) .n{transition-delay:3.55s}
+.audit.in .arow:nth-of-type(4) .o::after{transition-delay:3.65s}.audit.in .arow:nth-of-type(4) .n{transition-delay:3.8s}
+.audit.in .arow .o{transition-delay:2.9s}
+.audit .res{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:8px;padding:18px 20px;border-radius:18px;background:var(--blue);color:#fff;opacity:0;transform:translateY(14px);transition:opacity .8s 4s,transform .8s var(--ease) 4s}
+.audit.in .res{opacity:1;transform:none}
+.audit .res strong{font:800 clamp(34px,3.6vw,46px) "Schibsted Grotesk",sans-serif;letter-spacing:-.05em;line-height:1;color:var(--coral);font-variant-numeric:tabular-nums}
+.audit .res span{font-size:14px;color:rgba(255,255,255,.75);max-width:24ch;text-align:right}
+.audit .f3{right:-24px;top:-34px;animation-delay:-2s}
+@media(max-width:900px){.review .grid{grid-template-columns:minmax(0,1fr)}.review{padding:100px 0 120px}}
+@media(max-width:560px){.looks{grid-template-columns:minmax(0,1fr)}.audit{padding:18px}.arow{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}.arow .k{grid-column:1/-1}.audit .f3{display:none}.scan .h span:last-child{display:none}.audit .res{flex-direction:column;align-items:flex-start}.audit .res span{text-align:left}}
+@media(prefers-reduced-motion:reduce){.arow .n,.audit .res{opacity:1!important;transform:none!important}.arow .o::after{transform:none!important}.scan .b i{width:100%!important}.astat .run{opacity:0!important}.astat .done{opacity:1!important;transform:none!important}}
+
 /* carriers */
 .carriers{padding:110px 0 120px;background:var(--tint);overflow:hidden}
 .carriers .head{text-align:center;max-width:760px;margin:0 auto 56px}
@@ -502,6 +556,41 @@ footer .legal{padding-top:30px;font-size:12.5px;line-height:1.7;color:rgba(255,2
   </div>
 </section>
 
+<section class="review" id="review">
+  <div class="wrap grid">
+    <div>
+      <div class="kicker rv" style="color:var(--soft)">Free policy review</div>
+      <h2 class="split" data-split>Already covered? Let's make it better.</h2>
+      <p class="lede rv d1">Most policies get signed, filed and forgotten. The market doesn't stand still: carriers reprice, new products launch, and benefits that didn't exist when you bought are standard today. We put what you have side by side with 40+ carriers and show you exactly what's on the table. If your policy is still the best fit, we'll tell you that too.</p>
+      <div class="looks">
+        <div class="rv d1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><b>More coverage per dollar</b><span>Today's pricing can buy a bigger benefit for the same monthly budget.</span></div>
+        <div class="rv d2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/><path d="M8.5 12h2l1.5-2.5 1.5 4 1-1.5h2"/></svg><b>Living benefits</b><span>Access your benefit early for chronic, critical or terminal illness.</span></div>
+        <div class="rv d3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><b>A better rate class</b><span>Quit smoking or improved your health? You may qualify for less.</span></div>
+        <div class="rv d4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg><b>Term running out</b><span>Lock in conversion options or permanent coverage before it ends.</span></div>
+      </div>
+      <div class="ctas rv d2">
+        <a class="btn coral" href="#quote" data-review>Get my free policy review <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="tel:+16175453441">Call (617) 545-3441</a>
+      </div>
+      <p class="fine rv d3">No cost and no obligation. We only recommend a change when it clearly works in your favor. A new policy can mean new underwriting and a new contestability period, and we walk you through every trade-off before you decide.</p>
+    </div>
+    <div>
+      <div class="audit rv s" id="audit">
+        <div class="top"><b>Policy review</b><div class="astat" aria-hidden="true"><span class="run"><i></i>Reviewing</span><span class="done"><i></i>Review complete</span></div></div>
+        <div class="meta">Whole life bought in 2015 · Age 56 today</div>
+        <div class="scan"><div class="h"><span>Comparing against 40+ carriers</span><span>Today's market</span></div><div class="b"><i></i></div></div>
+        <div class="arow"><span class="k">Death benefit</span><span class="o">$100,000</span><span class="n"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 19V5M6 11l6-6 6 6"/></svg>$135,000</span></div>
+        <div class="arow"><span class="k">Monthly premium</span><span class="o">$214</span><span class="n">$209</span></div>
+        <div class="arow"><span class="k">Living benefits</span><span class="o">None</span><span class="n"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Included</span></div>
+        <div class="arow"><span class="k">Rate class</span><span class="o">Standard</span><span class="n"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Preferred</span></div>
+        <div class="res"><strong id="aboost">+0%</strong><span>more coverage for about the same monthly premium</span></div>
+        <div class="float f3"><span class="dot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg></span><div><b>Same budget</b>Bigger safety net</div></div>
+      </div>
+      <p class="sample">Illustrative example for display only. Results depend on age, health and carrier.</p>
+    </div>
+  </div>
+</section>
+
 <section class="carriers" id="carriers">
   <div class="wrap head">
     <div class="kicker rv">Our carrier partners</div>
@@ -541,7 +630,7 @@ footer .legal{padding-top:30px;font-size:12.5px;line-height:1.7;color:rgba(255,2
       <label>Phone<input id="f-phone" name="phone" type="tel" autocomplete="tel" required></label>
       <label>Email<input id="f-email" name="email" type="email" autocomplete="email"></label>
       <label>State<select id="f-state" name="state"></select></label>
-      <label>Coverage interest<select id="f-type" name="type"><option>Final expense</option><option>Whole life</option><option>Indexed universal life</option><option>Term life</option><option>Not sure yet</option></select></label>
+      <label>Coverage interest<select id="f-type" name="type"><option>Final expense</option><option>Whole life</option><option>Indexed universal life</option><option>Term life</option><option>Review my current policy</option><option>Not sure yet</option></select></label>
       <button class="btn coral" type="submit">Get my quote <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <div class="ok" id="ok" role="status">Thanks! This preview doesn't send yet. On the live site, this form will go straight to your CRM.</div>
       <p class="fine">By submitting, you agree to be contacted by a licensed agent by phone, text or email. Consent is not a condition of purchase.</p>
@@ -557,7 +646,7 @@ footer .legal{padding-top:30px;font-size:12.5px;line-height:1.7;color:rgba(255,2
         <a class="brand" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#ff5a36"/><path d="M11 25V9h7.2c3.6 0 5.8 2 5.8 5.1s-2.2 5.1-5.8 5.1H14.6" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>My Priority Life</a>
         <p style="max-width:34ch">An independent life insurance brokerage serving families in all 50 states.</p>
       </div>
-      <div><h4>Coverage</h4><ul><li><a href="#final-expense">Final expense</a></li><li><a href="#whole-life">Whole life</a></li><li><a href="#iul">Indexed universal life</a></li><li><a href="#term">Term life</a></li></ul></div>
+      <div><h4>Coverage</h4><ul><li><a href="#final-expense">Final expense</a></li><li><a href="#whole-life">Whole life</a></li><li><a href="#iul">Indexed universal life</a></li><li><a href="#term">Term life</a></li><li><a href="#review">Free policy review</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="#how">How it works</a></li><li><a href="#why">Why a brokerage</a></li><li><a href="#carriers">Carriers</a></li><li><a href="#faq">FAQ</a></li></ul></div>
       <div><h4>Get started</h4><ul><li><a href="#quote">Free quote</a></li><li><a href="#quote">Talk to an advisor</a></li><li><a href="tel:+16175453441">(617) 545-3441</a></li></ul></div>
     </div>
@@ -586,7 +675,7 @@ const prods=[
 ];
 $('#cards').innerHTML=prods.map((p,i)=>`<a class="card rv d${i+1}" href="#${p[0]}"><span class="for">${p[3]}</span><span class="ic">${ic[p[1]]}</span><h3>${p[2]}</h3><p>${p[4]}</p><span class="go">Learn more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>`).join('');
 
-const tickItems=['Final expense','Whole life','Indexed universal life','Term life','Mortgage protection','40+ carriers','All 50 states','No-exam options'];
+const tickItems=['Final expense','Whole life','Indexed universal life','Term life','Mortgage protection','Free policy reviews','40+ carriers','All 50 states','No-exam options'];
 const tk=tickItems.map(t=>`<span>${t}</span>`).join('');
 $('#tick').innerHTML=tk+tk;
 
@@ -656,6 +745,11 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
   if(e.target.dataset.count){const n=e.target,to=+n.dataset.count,pre=n.dataset.pre||'',suf=n.dataset.suf||'';count(n,to,v=>pre+Math.round(v).toLocaleString()+suf,1800)}
 }}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('.rv,[data-split],.vis,.how,.cmp>div,[data-count]').forEach(el=>io.observe(el));
+
+/* policy review */
+const aud=$('#audit');
+if(aud){const aio=new IntersectionObserver(es=>{if(es[0].isIntersecting){aio.disconnect();const b=$('#aboost'),f=v=>'+'+Math.round(v)+'%';if(still)b.textContent=f(35);else setTimeout(()=>count(b,35,f,1400),4000)}},{threshold:.35});aio.observe(aud)}
+document.querySelectorAll('[data-review]').forEach(a=>a.addEventListener('click',()=>{$('#f-type').value='Review my current policy'}));
 
 /* header + progress */
 const hdr=$('#hdr'),prog=$('#prog');
