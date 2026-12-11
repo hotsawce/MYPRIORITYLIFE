@@ -1,0 +1,81 @@
+# My Priority Life website
+
+Marketing site for **My Priority Life**, Josh's independent life insurance brokerage. The name is "My Priority Life", never "Priority Life".
+
+## What Josh wants
+- The site should make the agency look like an established company with a real brand, not a solo agent's page. Don't put Josh personally front and center.
+- It should feel modern, sleek and sharp, drawing on top-tier sites. **No basic or default UI.** Act as an expert designer.
+- Use scroll-triggered motion: elements slide, fade and fill the space as you scroll.
+- Cover four products, each with its own section on the page, linked from the nav and the cards: final expense whole life, whole life, indexed universal life (IUL) and term.
+- Position it as a brokerage with 40+ carriers, "all the biggest names", and show a carrier logo strip near the bottom using Family First Life's carrier lineup.
+- Trust stats: licensed in all 50 states, 10+ years in business, 10,000+ clients helped, $100M+ coverage placed. These are placeholders Josh approved.
+- Inspiration: woodagencylife.com (he likes it). His old site, joshuadubin.onyxverifiedagent.com, is the look to avoid.
+- Josh wants changes applied automatically. Edit, commit and push to `main`, and the site goes live. Don't hand him files to upload.
+
+## Files
+| File | What it is |
+|---|---|
+| `index.html` | The entire site: HTML, CSS (in `<style>`) and JS (one `<script>` at the end of body). No build step, no dependencies besides Google Fonts. |
+| `README.md` | Short repo description. |
+| `CLAUDE.md` | This brief. |
+
+## Hosting, repo and domain
+- **GitHub:** `hotsawce/MYPRIORITYLIFE`, branch `main`.
+- **Cloudflare:** a Worker (static assets) named `myprioritylife` on Josh's account, Git-connected to `main`. Every push auto-builds and deploys in about a minute. Settings: framework None, no build command, output `/`.
+- **Live URLs:** https://myprioritylife.com and https://www.myprioritylife.com (custom domains on the Worker). Fallback: https://myprioritylife.dubin-josh-m.workers.dev
+- **Domain:** registered at GoDaddy. DNS is hosted on Cloudflare, with nameservers `kirk.ns.cloudflare.com` and `novalee.ns.cloudflare.com` (switched 2026-12-11).
+  - Keep the Google Workspace MX (`smtp.google.com`) and `_dmarc` TXT records in Cloudflare DNS.
+  - GoDaddy's old parking A records were deleted.
+- **Cost:** Cloudflare free plan (500 deploys/month, unlimited bandwidth, free SSL). The domain renews at GoDaddy.
+
+## Design system
+- **Palette:** Graphite.
+  - Colors: primary `#16191f`, deep `#0b0c0f`, tint `#f3f4f6`, accent sky blue `#8ecbff` with dark text on accent buttons.
+  - Set by `data-pal="graphite"` on `<html>`. All colors are CSS variables (`--blue` primary, `--deep`, `--tint`, `--coral` accent, `--soft` chart line, `--area`, `--bar`, `--glow`, `--onacc`).
+  - Alternate palettes `bordeaux`, `pacific`, `royal` and `spruce` are still defined in CSS. Change the attribute to switch.
+  - Josh rejected the original ultramarine + orange palette.
+- **Type:** Schibsted Grotesk 500–800 for headings, Inter for body.
+- **Layout:** max width 1240px, rounded 22–28px cards, full-bleed dark bands alternating with white and tint sections.
+- **Motion:**
+  - Elements with `.rv` (plus `.l`, `.r` or `.s` variants) reveal on scroll via IntersectionObserver. `.d1`–`.d4` set stagger delays.
+  - Headings with `data-split` rise in word by word.
+  - Stats with `data-count` count up.
+  - Charts use `.draw` (stroke draw) and `.fade`.
+  - Scroll progress bar at the top, sticky header that turns solid, ticker and carrier marquees.
+  - All motion is disabled under `prefers-reduced-motion`.
+
+## Page sections, top to bottom
+1. **Header:** "P" monogram logo (placeholder) + My Priority Life, nav links (Coverage, How it works, Why a brokerage, Carriers, FAQ), phone (hidden under 1180px) and a "Get my quote" button. Mobile hamburger menu.
+2. **Hero:** "Forty carriers. One priority. Your family." with two CTAs, badges, and an animated "Carrier comparison" card that cycles sample quotes every 5.2 seconds. The quotes are labeled "Illustrative rates for display only".
+3. **Ticker:** a scrolling list of products and selling points.
+4. **Stats:** 50 states, 10+ years, 10,000+ clients, $100M+ placed, with count-up.
+5. **Coverage cards (`#coverage`):** four cards linking to the product sections.
+6. **Product sections**, each with facts, bullet points, a CTA and a dark visual panel:
+   - `#final-expense`: animated approval checklist.
+   - `#whole-life`: cash value curve against the death benefit line.
+   - `#iul`: index return vs. credited interest bars with a 0% floor.
+   - `#term`: level coverage against a declining mortgage balance.
+7. **How it works (`#how`):** three steps with a progress line that fills.
+8. **Why a brokerage (`#why`):** bar comparison of a captive agent (1 carrier), a typical independent agent (5–10) and My Priority Life (40+).
+9. **Carriers (`#carriers`):** two-row marquee of 24 carriers from Family First Life's lineup, shown as styled wordmarks.
+   - Carriers: Mutual of Omaha, Transamerica, Americo, American Amicable, Aetna, Aflac, Corebridge, American National, Athene, Columbus Life, Ethos, F&G, Foresters, Global Atlantic, John Hancock, Lafayette Life, Liberty Bankers, Lincoln Financial, Nassau, National Life Group, North American, Royal Neighbors, United Home Life, SBLI.
+   - The data lives in the `C` array in the script. To use real logos, add image files under `/logos/` and render `<img>` in place of the wordmarks.
+10. **FAQ (`#faq`):** six accordion questions, stored in the `faqs` array.
+11. **Quote (`#quote`):** phone CTA and a form (first and last name, phone, email, state, coverage interest).
+    - The form currently only shows a thank-you message and sends nowhere.
+12. **Footer:** link columns, phone, compliance disclaimer, license/NPN placeholder and a large faded wordmark.
+
+## Content facts
+- Phone: (617) 545-3441, shown in the nav, the quote section and the footer.
+
+## Open items
+- Josh's email, office hours, agency license/NPN numbers and a real logo.
+- Real carrier logo image files.
+- Wire the quote form to a lead destination, most likely a GoHighLevel webhook. Cloudflare has no built-in form inbox.
+- Never invent testimonials, reviews, credentials or license numbers. Use labeled placeholders until Josh provides them.
+
+## Editing workflow
+1. Edit `index.html`.
+2. Spot-check it: desktop at 1440px and mobile at 390px, with no horizontal overflow and no console errors.
+3. Commit and push to `main`. Cloudflare deploys automatically.
+4. Confirm the change is live at myprioritylife.com.
