@@ -437,7 +437,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px rgba(142,203,255,.4)}
  .tool.fit .toggles{flex-wrap:nowrap;gap:6px;flex:none}
  .tool.fit .seg{flex-wrap:nowrap;flex:none}
  .tool.fit input[type=range]{margin:6px 0}
- .tool.fit .chk{min-height:32px;padding:0 10px;font-size:12.5px;flex:none;gap:6px}
+ .tool.fit .chk{min-height:32px;padding:0 9px;font-size:12px;flex:none;gap:5px}
  .tool.fit .chk input{width:14px;height:14px}
  .tool.fit .seg button{min-height:32px;padding:0 11px;font-size:12.5px}
  .tool.fit .readout div{padding:7px 10px}
