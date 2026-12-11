@@ -76,6 +76,7 @@ header.solid{background:rgba(255,255,255,.86);backdrop-filter:saturate(1.6) blur
   .links .ddp a{padding:8px 10px;font-size:16px}
   .ddp b{font-size:16px}
 }
+.hours{display:grid;gap:2px;line-height:1.5}.hours b{font-weight:600;color:inherit;opacity:.95;margin-bottom:2px}
 .menu{display:none;margin-left:auto;background:none;border:0;color:inherit;width:44px;height:44px;cursor:pointer}
 @media(max-width:940px){
   .links{position:fixed;inset:76px 0 auto;flex-direction:column;background:#fff;color:var(--ink);padding:12px 18px 22px;box-shadow:0 20px 40px -20px rgba(0,0,0,.3);transform:translateY(-8px);opacity:0;pointer-events:none;transition:.3s var(--ease)}
@@ -651,7 +652,7 @@ footer .legal{padding-top:30px;font-size:12.5px;line-height:1.7;color:rgba(255,2
       <p class="lede rv d1">Tell us a little about you and a licensed advisor will come back with side-by-side quotes, usually within one business day.</p>
       <div class="contact rv d2">
         <a class="btn ghost" href="tel:+16175453441" style="justify-self:start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call (617) 545-3441</a>
-        <span>Email and office hours will go here.</span>
+        <span class="hours"><b>Office hours (Eastern)</b>Mon–Fri, 8 AM to 7 PM<br>Saturday, 10 AM to 5 PM</span>
       </div>
     </div>
     <form id="form" class="rv r d1" novalidate>
@@ -679,7 +680,7 @@ footer .legal{padding-top:30px;font-size:12.5px;line-height:1.7;color:rgba(255,2
       </div>
       <div><h4>Coverage</h4><ul><li><a href="/final-expense/">Final expense</a></li><li><a href="/whole-life/">Whole life</a></li><li><a href="/iul/">Indexed universal life</a></li><li><a href="/term/">Term life</a></li><li><a href="/riders/">Riders and living benefits</a></li><li><a href="#review">Free policy review</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="#how">How it works</a></li><li><a href="#why">Why a brokerage</a></li><li><a href="#carriers">Carriers</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-      <div><h4>Get started</h4><ul><li><a href="#quote">Free quote</a></li><li><a href="#quote">Talk to an advisor</a></li><li><a href="tel:+16175453441">(617) 545-3441</a></li></ul></div>
+      <div><h4>Get started</h4><ul><li><a href="#quote">Free quote</a></li><li><a href="#quote">Talk to an advisor</a></li><li><a href="tel:+16175453441">(617) 545-3441</a></li><li style="opacity:.75;font-size:14px;line-height:1.5">Mon–Fri 8 AM–7 PM ET<br>Sat 10 AM–5 PM ET</li></ul></div>
     </div>
     <div class="legal">
       <p>My Priority Life is an independent insurance agency. Products and availability vary by state and carrier. Coverage is subject to underwriting approval and the terms of the policy issued. Indexed universal life is not an investment in the stock market; index-linked interest is subject to caps, participation rates and policy charges. Policy loans and withdrawals reduce cash value and death benefit and may have tax consequences. Carrier names and logos are trademarks of their respective owners and are shown to identify companies we're appointed with.</p>
