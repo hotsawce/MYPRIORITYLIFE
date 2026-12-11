@@ -5,7 +5,11 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* header, progress, mobile menu */
 const hdr=$('#hdr'),prog=$('#prog');
-const onScroll=()=>{const y=scrollY;hdr&&hdr.classList.toggle('solid',y>40);if(prog){const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${h>0?y/h:0})`}};
+const jump=document.querySelector('.jump');let lastY=scrollY;
+const jumpTop=()=>{const p=jump.previousElementSibling;return p?p.offsetTop+p.offsetHeight:0};
+const onScroll=()=>{const y=scrollY;
+ if(jump){const d=y-lastY;if(Math.abs(d)>6){jump.classList.toggle('away',d>0&&y>jumpTop());lastY=y}if(y<jumpTop()-80)jump.classList.remove('away')}
+ hdr&&hdr.classList.toggle('solid',y>40);if(prog){const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${h>0?y/h:0})`}};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 const menu=$('#menu'),links=$('#links');
 if(menu&&links){menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
@@ -79,10 +83,16 @@ MPL.chart=(svg,o)=>{
   g+=`<circle cx="${mx}" cy="${my}" r="7" fill="none" stroke="${m.color}" stroke-width="2"/><circle cx="${mx}" cy="${my}" r="3.5" fill="${m.color}"/><text x="${mx+(left?-12:12)}" y="${m.below?my+22:my-(m.up||12)}" text-anchor="${left?'end':'start'}" style="fill:${m.color};font-weight:600;font-size:12.5px">${m.label}</text>`});
  g+=`<line x1="${x(cur)}" x2="${x(cur)}" y1="${T}" y2="${H-B}" stroke="${o.cursorColor||'rgba(255,255,255,.5)'}" stroke-dasharray="3 4"/>`;
  o.series.forEach(s=>{if(!s.off)g+=`<circle cx="${x(cur)}" cy="${y(s.data[cur])}" r="5" fill="${s.color}" stroke="${o.dotRing||'#11141a'}" stroke-width="2"/>`});
+ if(svg._hov){const vis=o.series.filter(s=>!s.off&&s.label).slice().sort((p,q)=>q.data[cur]-p.data[cur]);
+  if(vis.length){const fs=W<560?11.5:12.5,lh=fs+6,bw=Math.round(Math.max(...vis.map(s=>s.label.length*fs*.56+MPL.money(s.data[cur]).length*fs*.62))+50),bh=12+lh*(vis.length+1),cx=x(cur),left=cx>L+(W-L-R)*.55,bx=left?cx-bw-12:cx+12,by=T+4;
+   g+=`<g class="tip"><rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="10" fill="rgba(11,12,15,.92)" stroke="rgba(255,255,255,.14)"/><text x="${bx+12}" y="${by+6+fs}" style="fill:#fff;font-weight:700;font-size:${fs}px">${o.xfmt?o.xfmt(o.xs[cur]):o.xs[cur]}</text>`;
+   vis.forEach((s,k)=>{const ty=by+6+fs+lh*(k+1);g+=`<rect x="${bx+12}" y="${ty-fs+2}" width="8" height="${s.dash?2:8}" rx="${s.dash?0:2}" fill="${s.color}" ${s.dash?`transform="translate(0 ${fs/2-4})"`:''}/><text x="${bx+26}" y="${ty}" style="fill:rgba(255,255,255,.7);font-size:${fs}px">${s.label}</text><text x="${bx+bw-12}" y="${ty}" text-anchor="end" style="fill:#fff;font-weight:600;font-size:${fs}px">${MPL.money(s.data[cur])}</text>`});
+   g+='</g>'}}
+ svg._geo={L,R,W,n};
  svg.innerHTML=g;
 };
 /* Fit an interactive tool to one screen: size its chart so the whole .tool box fits
-   between the sticky header (and sticky jump nav) and the bottom of the small viewport (100svh,
+   between the sticky header and the bottom of the small viewport (100svh,
    browser bars showing), so it still fits when the mobile browser bar hides. */
 const vhProbe=document.createElement('div');vhProbe.style.cssText='position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';
 document.body.appendChild(vhProbe);
@@ -91,8 +101,8 @@ MPL.fitH=(svg,W)=>{
  const vh=vhProbe.offsetHeight||innerHeight,key=W+'x'+vh;
  if(!svg.getAttribute('height')){svg.setAttribute('viewBox',`0 0 ${W} ${min}`);svg.setAttribute('height',min)}
  const other=tool.offsetHeight-(+svg.getAttribute('height'));
- const hd=document.getElementById('hdr'),jp=document.querySelector('.jump');
- const top=(hd?hd.offsetHeight:0)+(jp&&getComputedStyle(jp).position==='sticky'?jp.offsetHeight:0);
+ const hd=document.getElementById('hdr');
+ const top=hd?hd.offsetHeight:0; /* the jump bar slides away on scroll down, so it is not counted */
  const sp=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0;
  tool.style.scrollMarginTop=Math.max(0,top+12-sp)+'px';
  const want=Math.round(Math.max(min,Math.min(max,vh-top-(W<560?14:22)-other)));
@@ -103,5 +113,13 @@ MPL.player=(range,btn,onTick)=>{let t=null;const stop=()=>{clearInterval(t);t=nu
  const play=()=>{if(t){stop();return}if(+range.value>=+range.max)range.value=range.min;btn.textContent='Pause';
   t=setInterval(()=>{if(+range.value>=+range.max){stop();return}range.value=+range.value+1;onTick()},MPL.still?0:110)};
  btn.addEventListener('click',play);range.addEventListener('input',()=>{if(t)stop();onTick()});return{play,stop}};
+/* hover or drag on the chart to read values at any age */
+MPL.hover=(svg,range,onTick,player)=>{svg.style.touchAction='pan-y';svg.style.cursor='crosshair';
+ const at=e=>{const g=svg._geo;if(!g)return;const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)*g.W/r.width;
+  const i=Math.max(0,Math.min(g.n-1,Math.round((px-g.L)/(g.W-g.L-g.R)*(g.n-1))));
+  if(player)player.stop();svg._hov=true;if(+range.value!==i)range.value=i;onTick()};
+ svg.addEventListener('pointermove',at);svg.addEventListener('pointerdown',at);
+ svg.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){svg._hov=false;onTick()}});
+ const btn=range.parentNode.querySelector('button');if(btn)btn.addEventListener('click',()=>{svg._hov=false},true)};
 MPL.onView=(el,fn)=>{const ob=new IntersectionObserver(es=>{if(es[0].isIntersecting){ob.disconnect();fn()}},{threshold:.35});ob.observe(el)};
 }

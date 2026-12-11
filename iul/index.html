@@ -193,18 +193,18 @@ function calc(){const a0=+age.value,P=+prem.value*12,r=+rate.value/100;
 function draw(){const o=R.out,i=+time.value,cur=o[i],w=W.out[i];
  const be=o.findIndex(d=>d.pc>0&&d.cv>=d.pc&&d.a<66);const bw=W.out.findIndex((d,k)=>d.cv>=o[k].pc&&o[k].pc>0&&d.a<66);
  const ser=[
-  {color:'rgba(255,255,255,.55)',data:o.map(d=>d.pc),dash:1,w:2},
-  {color:'#f2c38b',data:W.out.map(d=>d.cv),off:!tWL.checked},
-  {color:'#7ee0b5',data:o.map(d=>d.ic),area:.12,off:!tInc.checked},
-  {color:'#c9a7ff',data:o.map(d=>d.db),off:!tDB.checked,w:3.5},
-  {color:'#8ecbff',data:o.map(d=>d.cv),area:.18,w:3.5}];
+  {label:'Premiums paid',color:'rgba(255,255,255,.55)',data:o.map(d=>d.pc),dash:1,w:2},
+  {label:'Whole life cash',color:'#f2c38b',data:W.out.map(d=>d.cv),off:!tWL.checked},
+  {label:'Income taken',color:'#7ee0b5',data:o.map(d=>d.ic),area:.12,off:!tInc.checked},
+  {label:'Death benefit',color:'#c9a7ff',data:o.map(d=>d.db),off:!tDB.checked,w:3.5},
+  {label:'IUL cash value',color:'#8ecbff',data:o.map(d=>d.cv),area:.18,w:3.5}];
  const marks=[];if(be>=0)marks.push({i:be,v:o[be].cv,color:'#8ecbff',up:30,label:'IUL passes premiums, age '+o[be].a});
  if(tWL.checked&&bw>=0)marks.push({i:bw,v:W.out[bw].cv,color:'#f2c38b',label:'Whole life breakeven, age '+W.out[bw].a,below:1});
  const incStart=o.findIndex(d=>d.ic>0);
  M.chart(svg,{fit:1,xs:o.map(d=>d.a),cursor:i,series:ser,markers:marks,xfmt:a=>'Age '+a,
   bands:tInc.checked&&incStart>0?[{from:incStart,to:o.length-1,fill:'rgba(126,224,181,.06)',label:'Retirement income',ink:'rgba(126,224,181,.8)'}]:[]});
- const cell=(c,l,v)=>`<div><small><i style="background:${c}"></i>${l}</small><b>${v}</b></div>`;
- const cells=[cell('#fff','Age',cur.a),cell('rgba(255,255,255,.55)','Premiums paid',M.money(cur.pc)),cell('#8ecbff','IUL cash value',M.money(cur.cv))];
+ const cell=(c,l,v)=>`<div><small><i ${c==='dash'?'class="dash"':`style="background:${c}"`}></i>${l}</small><b>${v}</b></div>`;
+ const cells=[cell('#fff','Age',cur.a),cell('dash','Premiums paid',M.money(cur.pc)),cell('#8ecbff','IUL cash value',M.money(cur.cv))];
  if(tDB.checked)cells.push(cell('#c9a7ff','Death benefit',M.money(cur.db)));
  if(tWL.checked)cells.push(cell('#f2c38b','Whole life cash',M.money(w.cv)));
  if(tInc.checked)cells.push(cell('#7ee0b5','Income taken',M.money(cur.ic)));
@@ -219,7 +219,7 @@ function draw(){const o=R.out,i=+time.value,cur=o[i],w=W.out[i];
 const all=()=>{calc();draw()};
 [prem,age,rate].forEach(e=>e.addEventListener('input',all));[tWL,tInc,tDB].forEach(e=>e.addEventListener('change',all));
 document.querySelectorAll('#iultool [data-mode]').forEach(b=>b.addEventListener('click',()=>{S.mode=b.dataset.mode;document.querySelectorAll('#iultool [data-mode]').forEach(x=>x.setAttribute('aria-pressed',x===b));all()}));
-calc();const pl=M.player(time,$('#i-play'),draw);draw();
+calc();const pl=M.player(time,$('#i-play'),draw);M.hover(svg,time,draw,pl);draw();
 new ResizeObserver(draw).observe(svg.parentNode);
 M.onView(svg,()=>{if(!M.still)pl.play();else{time.value=time.max;draw()}});
 

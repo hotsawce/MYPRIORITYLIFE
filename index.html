@@ -55,6 +55,27 @@ header.solid{background:rgba(255,255,255,.86);backdrop-filter:saturate(1.6) blur
 .navphone{font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
 .links a,.brand,.btn{white-space:nowrap}
 @media(max-width:1180px){.navphone{display:none}.links a{padding:10px 10px}}
+/* Coverage dropdown: hover or focus opens the four full guides; clicking "Coverage" still jumps to the section */
+.dd{position:relative;display:flex}
+.ddt{display:inline-flex;align-items:center;gap:6px}
+.ddt svg{transition:transform .3s var(--ease)}
+.ddp{position:absolute;top:calc(100% + 10px);left:-10px;width:300px;background:#fff;color:var(--ink);border-radius:20px;padding:10px;box-shadow:0 30px 60px -24px rgba(10,15,30,.35),0 0 0 1px var(--line);display:grid;gap:2px;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .25s,transform .3s var(--ease)}
+.ddp::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.ddk{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding:8px 12px 6px}
+.links .ddp a{display:grid;gap:1px;padding:10px 12px;border-radius:12px;opacity:1}
+.links .ddp a:hover,.links .ddp a:focus-visible{background:var(--tint)}
+.ddp b{font-weight:600;font-size:15px}
+.ddp small{font-size:13px;color:var(--mute)}
+.dd:hover .ddp,.dd:focus-within .ddp{opacity:1;transform:none;pointer-events:auto}
+.dd:hover .ddt svg,.dd:focus-within .ddt svg{transform:rotate(180deg)}
+@media(max-width:940px){
+  .dd{flex-direction:column}
+  .ddt svg{display:none}
+  .ddp{position:static;width:auto;border-radius:0;box-shadow:none;background:none;padding:0 0 6px 10px;opacity:1;transform:none;pointer-events:auto;border-left:2px solid var(--line);margin-left:8px}
+  .ddp::before,.ddk{display:none}
+  .links .ddp a{padding:8px 10px;font-size:16px}
+  .ddp b{font-size:16px}
+}
 .menu{display:none;margin-left:auto;background:none;border:0;color:inherit;width:44px;height:44px;cursor:pointer}
 @media(max-width:940px){
   .links{position:fixed;inset:76px 0 auto;flex-direction:column;background:#fff;color:var(--ink);padding:12px 18px 22px;box-shadow:0 20px 40px -20px rgba(0,0,0,.3);transform:translateY(-8px);opacity:0;pointer-events:none;transition:.3s var(--ease)}
@@ -350,7 +371,16 @@ footer .legal{padding-top:30px;font-size:12.5px;line-height:1.7;color:rgba(255,2
     <a class="brand" href="#top" aria-label="My Priority Life home">
       <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#ff5a36"/><path d="M11 25V9h7.2c3.6 0 5.8 2 5.8 5.1s-2.2 5.1-5.8 5.1H14.6" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>My Priority Life</a>
     <nav class="links" id="links">
-      <a href="#coverage">Coverage</a>
+      <div class="dd">
+        <a href="#coverage" class="ddt" aria-haspopup="true">Coverage <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+        <div class="ddp" role="menu" aria-label="Full coverage guides">
+          <span class="ddk">Full guides</span>
+          <a href="/final-expense/" role="menuitem"><b>Final expense</b><small>Ages 50 to 85, no exam</small></a>
+          <a href="/whole-life/" role="menuitem"><b>Whole life</b><small>Guaranteed, lifelong</small></a>
+          <a href="/iul/" role="menuitem"><b>Indexed universal life</b><small>Growth with a 0% floor</small></a>
+          <a href="/term/" role="menuitem"><b>Term life</b><small>Most coverage per dollar</small></a>
+        </div>
+      </div>
       <a href="#how">How it works</a>
       <a href="#why">Why a brokerage</a>
       <a href="#carriers">Carriers</a>

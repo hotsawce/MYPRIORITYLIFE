@@ -53,10 +53,10 @@
         <div><h3>Whole life cash value</h3><div class="sub" id="wlsub">Hypothetical, for education only</div></div>
         <div class="topr">
           <div class="toggles" aria-label="Show on chart">
-            <label class="chk" style="--c:#c9a7ff"><input type="checkbox" id="w-db">Death benefit</label>
+            <label class="chk" style="--c:#c9a7ff"><input type="checkbox" id="w-db" checked>Death benefit</label>
             <label class="chk" style="--c:#8ecbff"><input type="checkbox" id="w-div">Dividends</label>
           </div>
-          <div class="seg" role="group" aria-label="Premium payment period"><button type="button" data-pay="65" aria-pressed="true">Pay to 65</button><button type="button" data-pay="20" aria-pressed="false">20-pay</button><button type="button" data-pay="10" aria-pressed="false">10-pay</button></div>
+          <div class="seg" role="group" aria-label="Premium payment period"><button type="button" data-pay="life" aria-pressed="true">Pay for life</button><button type="button" data-pay="65" aria-pressed="false">Pay to 65</button><button type="button" data-pay="20" aria-pressed="false">20-pay</button><button type="button" data-pay="10" aria-pressed="false">10-pay</button></div>
         </div>
       </div>
       <div class="ctrls two">
@@ -68,7 +68,7 @@
       <div class="readout" id="wlread"></div>
       <div class="callout" id="wlcall"></div>
     </div>
-    <p class="disc">Hypothetical illustration for education only, not a policy illustration or offer. Guaranteed values assume 2% growth after early-year costs (guaranteed rates are typically 1% to 4%). The death benefit stays level and only rises if cash value grows past it. With dividends turned on, values assume a 5% dividend-inclusive rate. Dividends are not guaranteed and are declared annually by the carrier. Starting age 0 shows a policy bought for a newborn by a parent or grandparent. Ask us for a carrier-issued illustration.</p>
+    <p class="disc">Hypothetical illustration for education only, not a policy illustration or offer. Guaranteed values assume 2% growth after early-year costs (guaranteed rates are typically 1% to 4%). The death benefit stays level and only rises if cash value grows past it, or, with dividends on, as dividends buy paid-up additions. With dividends turned on, values assume a 5% dividend-inclusive rate. Dividends are not guaranteed and are declared annually by the carrier. Starting age 0 shows a policy bought for a newborn by a parent or grandparent. Ask us for a carrier-issued illustration.</p>
   </div>
 </section>
 
@@ -146,37 +146,39 @@
 
 const M=MPL,$=s=>document.querySelector(s);
 const prem=$('#w-prem'),age=$('#w-age'),time=$('#w-time'),svg=$('#wlchart'),tDiv=$('#w-div'),tDb=$('#w-db');
-const S={pay:'65'};let O;
+const S={pay:'life'};let O;
 /* Simplified: 2% guaranteed growth, 5% with dividends, level face amount.
    Death benefit only rises if cash value catches up with it. */
 function calc(){const a0=+age.value,P=+prem.value*12;$('#w-prem-v').textContent=M.money(+prem.value)+'/mo';$('#w-age-v').textContent=a0===0?'Newborn':a0;
- const pay=S.pay==='65'?Math.max(10,65-a0+1):+S.pay;
- const eff=k=>[.05,.45,.7,.82][k]??.92,fw=Math.max(8,Math.min(60,28-0.5*(a0-35)))*Math.pow(Math.min(pay,31)/31,.55);
+ const life=S.pay==='life',pay=life?999:S.pay==='65'?Math.max(10,65-a0+1):+S.pay;
+ const eff=k=>life?([.02,.2,.35,.42][k]??.45):([.05,.45,.7,.78][k]??.8),fw=Math.max(8,Math.min(60,28-0.5*(a0-35)))*(life?1.25:Math.pow(Math.min(pay,31)/31,.55));
  const face=P*fw;let g=0,p=0,pc=0;O=[];
  for(let a=a0,k=0;a<=100;a++,k++){const pr=k<pay;pc+=pr?P:0;
   g=(g+(pr?P*eff(k):0))*1.02;p=(p+(pr?P*eff(k):0))*1.05;
   O.push({a,pc,g,p,face,paid:!pr})}
+ /* keep the guaranteed cash value well under the level face until late in life (whole life endows around 121) */
+ const f2=Math.max(face,O.at(-1).g*(life?1:.8));O.forEach(d=>d.face=f2);
  time.max=O.length-1;if(+time.value>+time.max)time.value=time.max;}
-function draw(){const i=+time.value,c=O[i],dv=tDiv.checked,val=d=>dv?d.p:d.g,dbOf=d=>Math.max(d.face,val(d));
+function draw(){const life=S.pay==='life',i=+time.value,c=O[i],dv=tDiv.checked,val=d=>dv?d.p:d.g,dbOf=d=>dv?Math.max(d.face+(d.p-d.g)*1.8,d.p*1.05):Math.max(d.face,d.g); /* dividends buy paid-up additions, which add death benefit */
  const bg=O.findIndex(d=>d.pc>0&&d.g>=d.pc),bp=O.findIndex(d=>d.pc>0&&d.p>=d.pc),paidAt=O.findIndex(d=>d.paid);
- const ser=[{color:'rgba(255,255,255,.55)',data:O.map(d=>d.pc),dash:1,w:2},{color:'#c9a7ff',data:O.map(dbOf),off:!tDb.checked,w:3.5},
-  {color:'#8ecbff',data:O.map(d=>d.p),area:.16,off:!dv,w:3.5},{color:'#f2c38b',data:O.map(d=>d.g),area:dv?0:.16,w:3.5}];
+ const ser=[{label:'Premiums paid',color:'rgba(255,255,255,.55)',data:O.map(d=>d.pc),dash:1,w:2},{label:'Death benefit',color:'#c9a7ff',data:O.map(dbOf),off:!tDb.checked,w:3.5},
+  {label:'With dividends',color:'#8ecbff',data:O.map(d=>d.p),area:.16,off:!dv,w:3.5},{label:'Guaranteed cash value',color:'#f2c38b',data:O.map(d=>d.g),area:dv?0:.16,w:3.5}];
  const mk=[];if(dv&&bp>=0)mk.push({i:bp,v:O[bp].p,color:'#8ecbff',label:'With dividends, age '+O[bp].a});
  if(bg>=0)mk.push({i:bg,v:O[bg].g,color:'#f2c38b',label:'Guaranteed breakeven, age '+O[bg].a,below:1});
  M.chart(svg,{fit:1,xs:O.map(d=>d.a),cursor:i,series:ser,markers:mk,xfmt:a=>'Age '+a,bands:paidAt>0?[{from:paidAt,to:O.length-1,fill:'rgba(142,203,255,.05)',label:'Fully paid up',ink:'rgba(142,203,255,.75)'}]:[]});
- const cell=(cl,l,v)=>`<div><small><i style="background:${cl}"></i>${l}</small><b>${v}</b></div>`;
- const cells=[cell('#fff','Age',c.a),cell('rgba(255,255,255,.55)','Premiums paid',M.money(c.pc)),cell('#f2c38b','Guaranteed cash value',M.money(c.g))];
+ const cell=(cl,l,v)=>`<div><small><i ${cl==='dash'?'class="dash"':`style="background:${cl}"`}></i>${l}</small><b>${v}</b></div>`;
+ const cells=[cell('#fff','Age',c.a),cell('dash','Premiums paid',M.money(c.pc)),cell('#f2c38b','Guaranteed cash value',M.money(c.g))];
  if(dv)cells.push(cell('#8ecbff','With dividends',M.money(c.p)));
  if(tDb.checked)cells.push(cell('#c9a7ff','Death benefit',M.money(dbOf(c))));
  const rd=$('#wlread');rd.style.setProperty('--n',cells.length);rd.innerHTML=cells.join('');
  const at65=O.find(d=>d.a===65)||O.at(-1);
- $('#wlcall').innerHTML=`Your policy is fully paid at <b>age ${O[paidAt>0?paidAt-1:0].a+1}</b>`+(bg>=0?`, and the guaranteed cash value passes everything you paid at <b>age ${O[bg].a}</b>`:'')+`. At ${at65.a}, ${dv?'projected':'guaranteed'} cash value is about <b>${M.money(val(at65))}</b>, available to borrow at any time, with a level <b>${M.money(c.face)}</b> death benefit.`;
- $('#wlsub').textContent=(S.pay==='65'?'Pay to 65':S.pay+'-pay')+' · '+M.money(+prem.value*12)+'/yr · 2% guaranteed'+(dv?' · 5% with dividends':'')+' · hypothetical';
+ $('#wlcall').innerHTML=(life?'Level premiums for life':`Your policy is fully paid at <b>age ${O[paidAt>0?paidAt-1:0].a+1}</b>`)+(bg>=0?`, and the guaranteed cash value passes everything you paid at <b>age ${O[bg].a}</b>`:'')+`. At ${at65.a}, ${dv?'projected':'guaranteed'} cash value is about <b>${M.money(val(at65))}</b>, available to borrow at any time, with a ${dbOf(at65)>at65.face?'':'level '}<b>${M.money(dbOf(at65))}</b> death benefit.`;
+ $('#wlsub').textContent=(life?'Pay for life':S.pay==='65'?'Pay to 65':S.pay+'-pay')+' · '+M.money(+prem.value*12)+'/yr · 2% guaranteed'+(dv?' · 5% with dividends':'')+' · hypothetical';
 }
 const all=()=>{calc();draw()};
 [prem,age].forEach(e=>e.addEventListener('input',all));[tDiv,tDb].forEach(e=>e.addEventListener('change',all));
 document.querySelectorAll('#wltool [data-pay]').forEach(b=>b.addEventListener('click',()=>{S.pay=b.dataset.pay;document.querySelectorAll('#wltool [data-pay]').forEach(x=>x.setAttribute('aria-pressed',x===b));all()}));
-calc();const pl=M.player(time,$('#w-play'),draw);draw();new ResizeObserver(draw).observe(svg.parentNode);
+calc();const pl=M.player(time,$('#w-play'),draw);M.hover(svg,time,draw,pl);draw();new ResizeObserver(draw).observe(svg.parentNode);
 M.onView(svg,()=>{if(!M.still)pl.play();else{time.value=time.max;draw()}});
 
 }

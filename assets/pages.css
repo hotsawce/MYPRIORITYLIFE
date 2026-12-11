@@ -448,3 +448,9 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px rgba(142,203,255,.4)}
  .tool.fit .timebar .btn{min-height:36px;padding:0 14px}
 }
 .rgrid:has(>.rider:only-child){grid-template-columns:minmax(0,560px)}
+.readout small i.dash{width:14px;height:0;border-radius:0;background:none;border-top:2px dashed rgba(255,255,255,.6)}
+.light .readout small i.dash{border-top-color:#9aa1ad}
+.chart .tip{pointer-events:none}
+/* "On this page" bar slides up out of the way while scrolling down, comes back on scroll up */
+.jump{transition:transform .45s var(--ease,cubic-bezier(.2,.7,.2,1)),opacity .3s}
+.jump.away{transform:translateY(-100%);opacity:0;pointer-events:none}
