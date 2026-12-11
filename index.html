@@ -320,6 +320,12 @@ input,select{font:16px Inter,sans-serif;height:52px;padding:0 16px;border-radius
 input:focus,select:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px var(--ring)}
 form .btn{grid-column:1/-1;justify-content:center;margin-top:6px}
 form .fine{grid-column:1/-1;font-size:12.5px;color:var(--mute)}
+.legal a{color:inherit}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+label.sms{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:12.5px;color:var(--mute);line-height:1.5}
+label.sms input{flex:none;width:18px;height:18px;padding:0;margin-top:2px;accent-color:var(--blue)}
+form .fine a,.ok a{color:inherit}
+.ok.err{background:#fdecec;color:#9b1c1c}
 .ok{grid-column:1/-1;display:none;padding:16px;border-radius:14px;background:#e8f8f0;color:#0d6b44;font-weight:600}
 @media(max-width:900px){.cta .grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
@@ -388,7 +394,6 @@ footer .legal{padding-top:30px;font-size:12.5px;line-height:1.7;color:rgba(255,2
       <a href="#carriers">Carriers</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="navphone" href="tel:+16175453441">(617) 545-3441</a>
     <a class="btn coral" href="#quote">Get my quote</a>
     <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
   </div>
@@ -665,9 +670,11 @@ footer .legal{padding-top:30px;font-size:12.5px;line-height:1.7;color:rgba(255,2
       <label>Email<input id="f-email" name="email" type="email" autocomplete="email"></label>
       <label>State<select id="f-state" name="state"></select></label>
       <label>Coverage interest<select id="f-type" name="type"><option>Final expense</option><option>Whole life</option><option>Indexed universal life</option><option>Term life</option><option>Review my current policy</option><option>Not sure yet</option></select></label>
+      <label class="sms full"><input type="checkbox" id="f-sms" name="sms_consent" value="Yes"><span>Yes, text me about my quote and coverage. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out or HELP for help. Optional.</span></label>
       <button class="btn coral" type="submit">Get my quote <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      <div class="ok" id="ok" role="status">Thanks! This preview doesn't send yet. On the live site, this form will go straight to your CRM.</div>
-      <p class="fine">By submitting, you agree to be contacted by a licensed agent by phone, text or email. Consent is not a condition of purchase.</p>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+      <div class="ok" id="ok" role="status"></div>
+      <p class="fine">By submitting, you agree to be contacted by a licensed agent by phone or email about your request. Consent is not a condition of purchase. See our <a href="/privacy/">Privacy policy</a> and <a href="/terms/">Terms and SMS policy</a>.</p>
     </form>
   </div>
 </section>
@@ -686,7 +693,7 @@ footer .legal{padding-top:30px;font-size:12.5px;line-height:1.7;color:rgba(255,2
     </div>
     <div class="legal">
       <p>My Priority Life is an independent insurance agency. Products and availability vary by state and carrier. Coverage is subject to underwriting approval and the terms of the policy issued. Indexed universal life is not an investment in the stock market; index-linked interest is subject to caps, participation rates and policy charges. Policy loans and withdrawals reduce cash value and death benefit and may have tax consequences. Carrier names and logos are trademarks of their respective owners and are shown to identify companies we're appointed with.</p>
-      <p>Agency license and NPN numbers go here. © <span id="yr"></span> My Priority Life. All rights reserved.</p>
+      <p>Licensed insurance agency. NPN 22203286. © <span id="yr"></span> My Priority Life. All rights reserved. <a href="/privacy/">Privacy policy</a> · <a href="/terms/">Terms and SMS policy</a></p>
     </div>
     <div class="mega" aria-hidden="true">My Priority Life</div>
   </div>
@@ -796,9 +803,20 @@ menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.s
 links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
 
 /* form */
-$('#form').addEventListener('submit',e=>{e.preventDefault();
-  const f=e.target; if(!$('#f-first').value.trim()||!$('#f-phone').value.trim()){($('#f-first').value.trim()?$('#f-phone'):$('#f-first')).focus();return}
-  $('#ok').style.display='block';
+/* Quote form: emails each lead to info@myprioritylife.com via FormSubmit (formsubmit.co). */
+$('#form').addEventListener('submit',async e=>{e.preventDefault();
+  const f=e.target,ok=$('#ok'),btn=f.querySelector('button[type=submit]');
+  if(!$('#f-first').value.trim()||!$('#f-phone').value.trim()){($('#f-first').value.trim()?$('#f-phone'):$('#f-first')).focus();return}
+  if(f._honey.value)return;
+  const d={'First name':$('#f-first').value.trim(),'Last name':$('#f-last').value.trim(),'Phone':$('#f-phone').value.trim(),'Email':$('#f-email').value.trim(),'State':$('#f-state').value,'Coverage interest':$('#f-type').value,'Text message consent':$('#f-sms').checked?'Yes':'No','Page':location.href,
+    _subject:'New quote request: '+$('#f-first').value.trim()+' '+$('#f-last').value.trim()+' ('+$('#f-type').value+')',_template:'table',_captcha:'false'};
+  if(d.Email)d._replyto=d.Email;
+  btn.disabled=true;btn.style.opacity=.6;ok.style.display='none';
+  try{const r=await fetch('https://formsubmit.co/ajax/info@myprioritylife.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});
+    const j=await r.json().catch(()=>({}));if(!r.ok||j.success==='false'||j.success===false)throw 0;
+    ok.className='ok';ok.textContent='Thanks, '+d['First name']+'! A licensed advisor will reach out shortly with your options.';ok.style.display='block';f.reset();
+  }catch(_){ok.className='ok err';ok.innerHTML='Sorry, that didn\'t go through. Please call <a href="tel:+16175453441">(617) 545-3441</a> or email <a href="mailto:info@myprioritylife.com">info@myprioritylife.com</a>.';ok.style.display='block'}
+  btn.disabled=false;btn.style.opacity='';
 });
 }
 </script>

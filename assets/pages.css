@@ -454,3 +454,6 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px rgba(142,203,255,.4)}
 /* "On this page" bar slides up out of the way while scrolling down, comes back on scroll up */
 .jump{transition:transform .45s var(--ease,cubic-bezier(.2,.7,.2,1)),opacity .3s}
 .jump.away{transform:translateY(-100%);opacity:0;pointer-events:none}
+.legaldoc>*{max-width:780px}
+.legaldoc a{color:var(--ink)}
+.legal a{color:inherit}
