@@ -32,7 +32,7 @@
     <div class="chips rv d2"><span>Ages 50 to 85</span><span>No medical exam</span><span>Rates locked for life</span><span>Paid within days</span></div>
     <div class="ctas rv d3" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn coral" href="#calculator">Estimate your costs <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="/#quote">Talk to an advisor</a></div>
   </div>
-</section><nav class="jump" aria-label="On this page"><div class="wrap"><a href="#covers">What it covers</a><a href="#calculator">Cost calculator</a><a href="#types">Level, graded and guaranteed</a><a href="#qualify">Who qualifies</a><a href="#riders">Riders</a><a href="#faq">FAQ</a></div></nav>
+</section><nav class="jump" aria-label="On this page"><div class="wrap"><a href="#covers">What it covers</a><a href="#calculator">Cost calculator</a><a href="#types">Level, graded and guaranteed</a><a href="#qualify">Who qualifies</a><a href="#riders">Living benefits</a><a href="#faq">FAQ</a></div></nav>
 <section class="band" id="covers">
   <div class="wrap">
     <div class="head"><div class="kicker rv">What it covers</div><h2 class="split" data-split>Cash your family can use for anything.</h2><p class="lede rv d1">The benefit is paid straight to your beneficiary, usually within days of the claim, with no restrictions on how it is spent.</p></div>
@@ -59,7 +59,6 @@
       <div class="ctrls" style="grid-template-columns:minmax(0,1fr)">
         <div class="ctrl"><label for="fe-med">Final medical bills <b id="fe-med-v"></b></label><input type="range" id="fe-med" min="0" max="25000" step="500" value="3000"></div>
         <div class="ctrl"><label for="fe-debt">Debts to pay off <b id="fe-debt-v"></b></label><input type="range" id="fe-debt" min="0" max="50000" step="500" value="5000"></div>
-        <div class="ctrl"><label for="fe-gift">Extra for family <b id="fe-gift-v"></b></label><input type="range" id="fe-gift" min="0" max="25000" step="500" value="0"></div>
       </div>
       <div class="rows" id="fe-rows"></div>
     </div>
@@ -88,7 +87,7 @@
 </section>
 <section class="band alt" id="riders">
   <div class="wrap">
-    <div class="head"><div class="kicker rv">Riders and living benefits</div><h2 class="split" data-split>Riders that make this policy work harder.</h2><p class="lede rv d1">Riders are optional add-ons. Availability and cost vary by carrier and state, which is exactly why we shop 40+ carriers for you. <a href="/riders/">See every rider</a>.</p></div>
+    <div class="head"><div class="kicker rv">Living benefits</div><h2 class="split" data-split>Coverage you can use while you are living.</h2><p class="lede rv d1">Our typical final expense policies include a terminal illness benefit, so you can access part of your death benefit early if you are diagnosed with a terminal illness. Terms vary by carrier and state. <a href="/riders/">How living benefits work</a>.</p></div>
     <div class="rgrid" id="ridergrid" data-product="fe"></div>
   </div>
 </section><section class="faq" id="faq">
@@ -137,15 +136,15 @@ const ITEMS={burial:[['svc','Funeral with viewing and burial',8300,1],['plot','C
 const sel={};
 function items(){$('#fe-items').innerHTML=ITEMS[S.k].map(([id,l,v])=>{if(sel[S.k+id]===undefined)sel[S.k+id]=true;return `<label class="chk" style="--c:#16191f"><input type="checkbox" data-id="${id}" ${sel[S.k+id]?'checked':''}>${l} · ${M.money(v)}</label>`}).join('');
  $('#fe-items').querySelectorAll('input').forEach(c=>c.addEventListener('change',()=>{sel[S.k+c.dataset.id]=c.checked;calc()}))}
-function calc(){const med=+$('#fe-med').value,debt=+$('#fe-debt').value,gift=+$('#fe-gift').value;
- $('#fe-med-v').textContent=M.money(med);$('#fe-debt-v').textContent=M.money(debt);$('#fe-gift-v').textContent=M.money(gift);
+function calc(){const med=+$('#fe-med').value,debt=+$('#fe-debt').value,gift=0;
+ $('#fe-med-v').textContent=M.money(med);$('#fe-debt-v').textContent=M.money(debt);
  const rows=ITEMS[S.k].filter(([id])=>sel[S.k+id]).map(([,l,v])=>[l,v]);if(med)rows.push(['Final medical bills',med]);if(debt)rows.push(['Debts',debt]);if(gift)rows.push(['Extra for family',gift]);
  const tot=rows.reduce((a,r)=>a+r[1],0),max=Math.max(...rows.map(r=>r[1]),1),sug=Math.ceil(tot/1000)*1000;
  $('#fe-rows').innerHTML=rows.map(([l,v])=>`<div class="r"><span>${l}</span><b>${M.money(v)}</b><div class="bar"><i style="width:${(v/max*100).toFixed(1)}%"></i></div></div>`).join('')+`<div class="r" style="border-top:1px solid var(--line);padding-top:12px;font-weight:700"><span>Total</span><b>${M.money(tot)}</b></div>`;
  $('#fe-total').textContent=M.money(sug);
  $('#fe-note').textContent=sug>50000?'That is above most final expense limits. We can pair final expense with term or whole life to cover it.':'Most carriers offer final expense policies from about $5,000 to $50,000.';}
 document.querySelectorAll('#calculator [data-k]').forEach(b=>b.addEventListener('click',()=>{S.k=b.dataset.k;document.querySelectorAll('#calculator [data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b));items();calc()}));
-['#fe-med','#fe-debt','#fe-gift'].forEach(s=>$(s).addEventListener('input',calc));items();calc();
+['#fe-med','#fe-debt'].forEach(s=>$(s).addEventListener('input',calc));items();calc();
 
 }
 </script>

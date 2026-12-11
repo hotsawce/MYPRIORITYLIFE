@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Whole life insurance explained | My Priority Life</title>
-<meta name="description" content="How whole life insurance works, with an interactive chart of guaranteed cash value, dividends and paid-up additions.">
+<meta name="description" content="How whole life insurance works, with an interactive chart of guaranteed cash value, a level death benefit and dividends.">
 <meta name="claude:search" content="An educational page about whole life insurance from My Priority Life. Visitors use an interactive chart to watch guaranteed and dividend cash value grow past premiums paid, with pay-to-65, 20-pay and 10-pay options. Dark graphite and sky-blue design.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,7 +32,7 @@
     <div class="chips rv d2"><span>Level premiums for life</span><span>Guaranteed cash value</span><span>Dividends (non-guaranteed)</span><span>Borrow any time</span></div>
     <div class="ctas rv d3" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn coral" href="#illustration">See it grow <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="/#quote">Talk to an advisor</a></div>
   </div>
-</section><nav class="jump" aria-label="On this page"><div class="wrap"><a href="#how">How it works</a><a href="#illustration">Interactive illustration</a><a href="#uses">Ways people use it</a><a href="#vs">Whole life vs. IUL vs. term</a><a href="#riders">Riders</a><a href="#faq">FAQ</a></div></nav>
+</section><nav class="jump" aria-label="On this page"><div class="wrap"><a href="#how">How it works</a><a href="#illustration">Interactive illustration</a><a href="#uses">Ways people use it</a><a href="#vs">Whole life vs. IUL vs. term</a><a href="#riders">Living benefits</a><a href="#faq">FAQ</a></div></nav>
 <section class="band" id="how">
   <div class="wrap">
     <div class="head"><div class="kicker rv">How it works</div><h2 class="split" data-split>Four guarantees working for you.</h2><p class="lede rv d1">Whole life is the original permanent policy. Every piece is spelled out in the contract on day one.</p></div>
@@ -47,23 +47,28 @@
 
 <section class="band dark" id="illustration">
   <div class="wrap">
-    <div class="head"><div class="kicker rv">Interactive illustration</div><h2 class="split" data-split>Guaranteed floor. Dividend upside.</h2><p class="lede rv d1">Press play and watch the guaranteed cash value climb, then see what dividends and a paid-up additions rider can add on top.</p></div>
-    <div class="tool rv s" id="wltool">
+    <div class="head"><div class="kicker rv">Interactive illustration</div><h2 class="split" data-split>Guaranteed floor. Dividend upside.</h2><p class="lede rv d1">Press play and watch the guaranteed cash value climb against a level death benefit. Then turn on dividends to see what they can add on top.</p></div>
+    <div class="tool fit rv s" id="wltool">
       <div class="top">
         <div><h3>Whole life cash value</h3><div class="sub" id="wlsub">Hypothetical, for education only</div></div>
-        <div class="seg" role="group" aria-label="Premium payment period"><button type="button" data-pay="65" aria-pressed="true">Pay to 65</button><button type="button" data-pay="20" aria-pressed="false">20-pay</button><button type="button" data-pay="10" aria-pressed="false">10-pay</button></div>
+        <div class="topr">
+          <div class="toggles" aria-label="Show on chart">
+            <label class="chk" style="--c:#c9a7ff"><input type="checkbox" id="w-db">Death benefit</label>
+            <label class="chk" style="--c:#8ecbff"><input type="checkbox" id="w-div">Dividends</label>
+          </div>
+          <div class="seg" role="group" aria-label="Premium payment period"><button type="button" data-pay="65" aria-pressed="true">Pay to 65</button><button type="button" data-pay="20" aria-pressed="false">20-pay</button><button type="button" data-pay="10" aria-pressed="false">10-pay</button></div>
+        </div>
       </div>
-      <div class="ctrls">
-        <div class="ctrl"><label for="w-prem">Annual premium <b id="w-prem-v"></b></label><input type="range" id="w-prem" min="1200" max="30000" step="600" value="6000"></div>
+      <div class="ctrls two">
+        <div class="ctrl"><label for="w-prem">Premium <b id="w-prem-v"></b></label><input type="range" id="w-prem" min="50" max="2500" step="25" value="100"></div>
         <div class="ctrl"><label for="w-age">Starting age <b id="w-age-v"></b></label><input type="range" id="w-age" min="0" max="60" step="1" value="35"></div>
-        <div class="ctrl"><label>Options</label><div class="toggles"><label class="chk" style="--c:#8ecbff"><input type="checkbox" id="w-div" checked>Dividends</label><label class="chk" style="--c:#7ee0b5"><input type="checkbox" id="w-pua">Paid-up additions</label><label class="chk" style="--c:#c9a7ff"><input type="checkbox" id="w-db">Death benefit</label></div></div>
       </div>
-      <svg class="chart" id="wlchart" role="img" aria-label="Line chart of whole life premiums paid, guaranteed cash value and projected cash value by age"></svg>
-      <div class="timebar" style="display:flex;gap:12px;align-items:center"><button class="btn coral" id="w-play" type="button" style="min-height:44px;padding:0 20px">Play</button><input type="range" id="w-time" min="0" max="65" step="1" value="0" aria-label="Timeline: age"></div>
+      <svg class="chart" id="wlchart" role="img" aria-label="Line chart of whole life premiums paid and guaranteed cash value by age, with optional level death benefit and dividends"></svg>
+      <div class="timebar"><button class="btn coral" id="w-play" type="button">Play</button><input type="range" id="w-time" min="0" max="65" step="1" value="0" aria-label="Timeline: age"></div>
       <div class="readout" id="wlread"></div>
       <div class="callout" id="wlcall"></div>
-      <p class="disc">Hypothetical illustration for education only, not a policy illustration or offer. Guaranteed values assume roughly 3% internal growth after early-year costs; projected values assume a 5% dividend-inclusive rate. Dividends are not guaranteed and are declared annually by the carrier. Starting age 0 shows a policy bought for a newborn by a parent or grandparent. Ask us for a carrier-issued illustration.</p>
     </div>
+    <p class="disc">Hypothetical illustration for education only, not a policy illustration or offer. Guaranteed values assume 2% growth after early-year costs (guaranteed rates are typically 1% to 4%). The death benefit stays level and only rises if cash value grows past it. With dividends turned on, values assume a 5% dividend-inclusive rate. Dividends are not guaranteed and are declared annually by the carrier. Starting age 0 shows a policy bought for a newborn by a parent or grandparent. Ask us for a carrier-issued illustration.</p>
   </div>
 </section>
 
@@ -97,7 +102,7 @@
 </section>
 <section class="band alt" id="riders">
   <div class="wrap">
-    <div class="head"><div class="kicker rv">Riders and living benefits</div><h2 class="split" data-split>Riders that make this policy work harder.</h2><p class="lede rv d1">Riders are optional add-ons. Availability and cost vary by carrier and state, which is exactly why we shop 40+ carriers for you. <a href="/riders/">See every rider</a>.</p></div>
+    <div class="head"><div class="kicker rv">Living benefits</div><h2 class="split" data-split>Coverage you can use while you are living.</h2><p class="lede rv d1">Our typical whole life policies include a terminal illness benefit, so you can access part of your death benefit early if you are diagnosed with a terminal illness. Terms vary by carrier and state. <a href="/riders/">How living benefits work</a>.</p></div>
     <div class="rgrid" id="ridergrid" data-product="wl"></div>
   </div>
 </section><section class="faq" id="faq">
@@ -140,32 +145,36 @@
 {
 
 const M=MPL,$=s=>document.querySelector(s);
-const prem=$('#w-prem'),age=$('#w-age'),time=$('#w-time'),svg=$('#wlchart'),tDiv=$('#w-div'),tPua=$('#w-pua'),tDb=$('#w-db');
+const prem=$('#w-prem'),age=$('#w-age'),time=$('#w-time'),svg=$('#wlchart'),tDiv=$('#w-div'),tDb=$('#w-db');
 const S={pay:'65'};let O;
-function calc(){const a0=+age.value,P=+prem.value;$('#w-prem-v').textContent=M.money(P)+'/yr';$('#w-age-v').textContent=a0===0?'Newborn':a0;
- const pay=S.pay==='65'?Math.max(10,65-a0+1):+S.pay,pua=tPua.checked,base=P*(pua?.6:1),add=P*(pua?.4:0);
+/* Simplified: 2% guaranteed growth, 5% with dividends, level face amount.
+   Death benefit only rises if cash value catches up with it. */
+function calc(){const a0=+age.value,P=+prem.value*12;$('#w-prem-v').textContent=M.money(+prem.value)+'/mo';$('#w-age-v').textContent=a0===0?'Newborn':a0;
+ const pay=S.pay==='65'?Math.max(10,65-a0+1):+S.pay;
  const eff=k=>[.05,.45,.7,.82][k]??.92,fw=Math.max(8,Math.min(60,28-0.5*(a0-35)))*Math.pow(Math.min(pay,31)/31,.55);
- const face=base*fw;let g=0,p=0,pc=0;O=[];
+ const face=P*fw;let g=0,p=0,pc=0;O=[];
  for(let a=a0,k=0;a<=100;a++,k++){const pr=k<pay;pc+=pr?P:0;
-  g=(g+(pr?base*eff(k):0)+(pr?add*.93:0))*1.03;p=(p+(pr?base*eff(k):0)+(pr?add*.93:0))*1.05;
-  const db=face+(pr?0:0)+Math.max(0,(p-g))*1.6+(pua?pc*0.4*1.8:0);
-  O.push({a,pc,g,p,db:Math.max(db,p*1.05),paid:!pr})}
+  g=(g+(pr?P*eff(k):0))*1.02;p=(p+(pr?P*eff(k):0))*1.05;
+  O.push({a,pc,g,p,face,paid:!pr})}
  time.max=O.length-1;if(+time.value>+time.max)time.value=time.max;}
-function draw(){const i=+time.value,c=O[i];
+function draw(){const i=+time.value,c=O[i],dv=tDiv.checked,val=d=>dv?d.p:d.g,dbOf=d=>Math.max(d.face,val(d));
  const bg=O.findIndex(d=>d.pc>0&&d.g>=d.pc),bp=O.findIndex(d=>d.pc>0&&d.p>=d.pc),paidAt=O.findIndex(d=>d.paid);
- const ser=[{color:'rgba(255,255,255,.55)',data:O.map(d=>d.pc),dash:1,w:2},{color:'#c9a7ff',data:O.map(d=>d.db),off:!tDb.checked,w:2},
-  {color:'#8ecbff',data:O.map(d=>d.p),area:.16,off:!tDiv.checked,w:3.5},{color:'#f2c38b',data:O.map(d=>d.g),area:tDiv.checked?0:.16,w:3}];
- const mk=[];if(tDiv.checked&&bp>=0)mk.push({i:bp,v:O[bp].p,color:'#8ecbff',label:'Projected breakeven, age '+O[bp].a});
+ const ser=[{color:'rgba(255,255,255,.55)',data:O.map(d=>d.pc),dash:1,w:2},{color:'#c9a7ff',data:O.map(dbOf),off:!tDb.checked,w:3.5},
+  {color:'#8ecbff',data:O.map(d=>d.p),area:.16,off:!dv,w:3.5},{color:'#f2c38b',data:O.map(d=>d.g),area:dv?0:.16,w:3.5}];
+ const mk=[];if(dv&&bp>=0)mk.push({i:bp,v:O[bp].p,color:'#8ecbff',label:'With dividends, age '+O[bp].a});
  if(bg>=0)mk.push({i:bg,v:O[bg].g,color:'#f2c38b',label:'Guaranteed breakeven, age '+O[bg].a,below:1});
- M.chart(svg,{xs:O.map(d=>d.a),cursor:i,series:ser,markers:mk,xfmt:a=>'Age '+a,bands:paidAt>0?[{from:paidAt,to:O.length-1,fill:'rgba(142,203,255,.05)',label:'Fully paid up',ink:'rgba(142,203,255,.75)'}]:[]});
+ M.chart(svg,{fit:1,xs:O.map(d=>d.a),cursor:i,series:ser,markers:mk,xfmt:a=>'Age '+a,bands:paidAt>0?[{from:paidAt,to:O.length-1,fill:'rgba(142,203,255,.05)',label:'Fully paid up',ink:'rgba(142,203,255,.75)'}]:[]});
  const cell=(cl,l,v)=>`<div><small><i style="background:${cl}"></i>${l}</small><b>${v}</b></div>`;
- $('#wlread').innerHTML=cell('#fff','Age',c.a)+cell('rgba(255,255,255,.55)','Premiums paid',M.money(c.pc))+cell('#f2c38b','Guaranteed cash value',M.money(c.g))+cell('#8ecbff','With dividends',tDiv.checked?M.money(c.p):'Off')+cell('#c9a7ff','Death benefit',M.money(c.db));
+ const cells=[cell('#fff','Age',c.a),cell('rgba(255,255,255,.55)','Premiums paid',M.money(c.pc)),cell('#f2c38b','Guaranteed cash value',M.money(c.g))];
+ if(dv)cells.push(cell('#8ecbff','With dividends',M.money(c.p)));
+ if(tDb.checked)cells.push(cell('#c9a7ff','Death benefit',M.money(dbOf(c))));
+ const rd=$('#wlread');rd.style.setProperty('--n',cells.length);rd.innerHTML=cells.join('');
  const at65=O.find(d=>d.a===65)||O.at(-1);
- $('#wlcall').innerHTML=`Your policy is fully paid at <b>age ${O[paidAt>0?paidAt-1:0].a+1}</b>`+(bg>=0?`, and the guaranteed cash value passes everything you paid at <b>age ${O[bg].a}</b>`:'')+`. At ${at65.a}, projected cash value is about <b>${M.money(tDiv.checked?at65.p:at65.g)}</b>, available to borrow at any time.`;
- $('#wlsub').textContent=(S.pay==='65'?'Pay to 65':S.pay+'-pay')+(tPua.checked?' · with paid-up additions':'')+' · hypothetical';
+ $('#wlcall').innerHTML=`Your policy is fully paid at <b>age ${O[paidAt>0?paidAt-1:0].a+1}</b>`+(bg>=0?`, and the guaranteed cash value passes everything you paid at <b>age ${O[bg].a}</b>`:'')+`. At ${at65.a}, ${dv?'projected':'guaranteed'} cash value is about <b>${M.money(val(at65))}</b>, available to borrow at any time, with a level <b>${M.money(c.face)}</b> death benefit.`;
+ $('#wlsub').textContent=(S.pay==='65'?'Pay to 65':S.pay+'-pay')+' · '+M.money(+prem.value*12)+'/yr · 2% guaranteed'+(dv?' · 5% with dividends':'')+' · hypothetical';
 }
 const all=()=>{calc();draw()};
-[prem,age].forEach(e=>e.addEventListener('input',all));[tDiv,tPua,tDb].forEach(e=>e.addEventListener('change',all));
+[prem,age].forEach(e=>e.addEventListener('input',all));[tDiv,tDb].forEach(e=>e.addEventListener('change',all));
 document.querySelectorAll('#wltool [data-pay]').forEach(b=>b.addEventListener('click',()=>{S.pay=b.dataset.pay;document.querySelectorAll('#wltool [data-pay]').forEach(x=>x.setAttribute('aria-pressed',x===b));all()}));
 calc();const pl=M.player(time,$('#w-play'),draw);draw();new ResizeObserver(draw).observe(svg.parentNode);
 M.onView(svg,()=>{if(!M.still)pl.play();else{time.value=time.max;draw()}});

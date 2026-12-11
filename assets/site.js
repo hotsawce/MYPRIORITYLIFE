@@ -28,20 +28,12 @@ const I={
  home:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9H3z"/></svg>'
 };
 const N={fe:'Final expense',wl:'Whole life',iul:'IUL',term:'Term'};
+/* Living benefits only (Josh, 2026-12-11). Full rider list is in /archive/riders-full.js.
+   Whole life and final expense show terminal illness only. */
 const R=[
  ['terminal','heart','Terminal illness benefit','Get part of your death benefit early if you are diagnosed with a terminal illness, typically with 12 to 24 months to live.','Example: a $500,000 policy could advance a large share of the benefit to cover treatment, travel or bills while you are still here.',['iul','wl','term','fe']],
- ['chronic','pulse','Chronic illness benefit','Access part of the death benefit if you cannot perform 2 of 6 activities of daily living, such as bathing or dressing, or have severe cognitive impairment.','Pays out monthly or as a lump sum to help with home care, often at no upfront cost.',['iul','wl','term']],
- ['critical','bolt','Critical illness benefit','Unlock a portion of your benefit after a qualifying heart attack, stroke, invasive cancer, major organ transplant and other listed conditions.','Example: after a heart attack, money for the mortgage while you recover and can\'t work.',['iul','wl','term']],
- ['ltc','home','Long-term care rider','Use your death benefit to pay for long-term care at home, assisted living or a nursing facility. Whatever you don\'t use still goes to your family.','One policy covers two risks: dying too soon and needing care for a long time.',['iul','wl']],
- ['waiver','pause','Waiver of premium','If you become totally disabled and can\'t work, the carrier pays your premiums for you so your coverage stays in force.','Your policy keeps building even while you are out of work.',['iul','wl','term']],
- ['child','kid','Child term rider','Covers all of your children under one small rider, usually $5,000 to $25,000 each, and can often be converted to their own permanent policy later with no medical exam.','One rider, every child, including future children.',['iul','wl','term','fe']],
- ['spouse','two','Spouse or other insured rider','Adds term coverage on your spouse or partner to your policy, often for less than a separate policy.','Simple way to protect both incomes under one plan.',['iul','wl','term']],
- ['rop','back','Return of premium','If you outlive your term, the carrier refunds the premiums you paid. Costs more up front, but it means the money is not "lost" if you never claim.','Example: pay $60 a month for 30 years and get roughly $21,600 back at the end.',['term']],
- ['adb','shield','Accidental death benefit','Pays an extra benefit, often doubling a portion of coverage, if death results from a covered accident.','Popular, low-cost add-on for final expense and term buyers.',['fe','term','wl','iul']],
- ['convert','swap','Term conversion','Lets you convert some or all of your term policy into permanent coverage later, with no new medical exam, even if your health has changed.','Locks in your insurability while you are young and healthy.',['term']],
- ['gio','plus','Guaranteed insurability option','Buy more coverage at set ages or life events (marriage, a new child) without proving your health again.','Grow your coverage as your family grows.',['wl','iul']],
- ['pua','grow','Paid-up additions','Put extra money into a whole life policy to buy small blocks of fully paid coverage that grow cash value faster.','A key tool for building cash value and "infinite banking" strategies.',['wl']],
- ['overloan','lock','Overloan protection','Keeps a heavily borrowed policy from lapsing late in life, which protects you from a surprise tax bill on policy loans.','Essential for anyone planning tax-free retirement income from an IUL.',['iul','wl']]
+ ['chronic','pulse','Chronic illness benefit','Access part of the death benefit if you cannot perform 2 of 6 activities of daily living, such as bathing or dressing, or have severe cognitive impairment.','Pays out monthly or as a lump sum to help with home care, often at no upfront cost.',['iul','term']],
+ ['critical','bolt','Critical illness benefit','Unlock a portion of your benefit after a qualifying heart attack, stroke, invasive cancer, major organ transplant and other listed conditions.','Example: after a heart attack, money for the mortgage while you recover and can\'t work.',['iul','term']]
 ];
 const rg=$('#ridergrid');
 if(rg){const want=rg.dataset.product;const list=want?R.filter(r=>r[5].includes(want)):R;
@@ -64,7 +56,7 @@ window.MPL={
 
 /* lightweight SVG line chart with a time cursor */
 MPL.chart=(svg,o)=>{
- const W=Math.max(300,svg.clientWidth||svg.parentNode.clientWidth),H=W<560?280:380,L=W<560?44:58,R=12,T=14,B=30;
+ const W=Math.max(300,svg.clientWidth||svg.parentNode.clientWidth),H=o.fit?MPL.fitH(svg,W):(W<560?280:380),L=W<560?44:58,R=12,T=14,B=30;
  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
  const n=o.xs.length,cur=Math.min(o.cursor??n-1,n-1);
  let max=0;o.series.forEach(s=>{if(!s.off)s.data.forEach(v=>{if(v>max)max=v})});max=max*1.08||1;
@@ -89,6 +81,24 @@ MPL.chart=(svg,o)=>{
  o.series.forEach(s=>{if(!s.off)g+=`<circle cx="${x(cur)}" cy="${y(s.data[cur])}" r="5" fill="${s.color}" stroke="${o.dotRing||'#11141a'}" stroke-width="2"/>`});
  svg.innerHTML=g;
 };
+/* Fit an interactive tool to one screen: size its chart so the whole .tool box fits
+   between the sticky header (and sticky jump nav) and the bottom of the small viewport (100svh,
+   browser bars showing), so it still fits when the mobile browser bar hides. */
+const vhProbe=document.createElement('div');vhProbe.style.cssText='position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';
+document.body.appendChild(vhProbe);
+MPL.fitH=(svg,W)=>{
+ const tool=svg.closest('.tool'),max=W<560?300:400,min=W<560?150:160;if(!tool)return W<560?280:380;
+ const vh=vhProbe.offsetHeight||innerHeight,key=W+'x'+vh;
+ if(!svg.getAttribute('height')){svg.setAttribute('viewBox',`0 0 ${W} ${min}`);svg.setAttribute('height',min)}
+ const other=tool.offsetHeight-(+svg.getAttribute('height'));
+ const hd=document.getElementById('hdr'),jp=document.querySelector('.jump');
+ const top=(hd?hd.offsetHeight:0)+(jp&&getComputedStyle(jp).position==='sticky'?jp.offsetHeight:0);
+ const sp=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0;
+ tool.style.scrollMarginTop=Math.max(0,top+12-sp)+'px';
+ const want=Math.round(Math.max(min,Math.min(max,vh-top-(W<560?14:22)-other)));
+ /* shrink right away so nothing spills off screen; grow only for real layout changes, so the chart doesn't bounce while the callout text changes */
+ if(svg._fitKey!==key||want<svg._fitH-4||want>svg._fitH+28){svg._fitH=want;svg._fitKey=key}
+ return svg._fitH};
 MPL.player=(range,btn,onTick)=>{let t=null;const stop=()=>{clearInterval(t);t=null;btn.textContent='Play'};
  const play=()=>{if(t){stop();return}if(+range.value>=+range.max)range.value=range.min;btn.textContent='Pause';
   t=setInterval(()=>{if(+range.value>=+range.max){stop();return}range.value=+range.value+1;onTick()},MPL.still?0:110)};

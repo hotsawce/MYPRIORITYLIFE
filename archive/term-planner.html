@@ -1,0 +1,43 @@
+<!-- Archived 2026-12-11 from /term/: "Pick your term" planner (age, youngest child, mortgage). Removed to cut the number of tools. Needs /assets/site.js (MPL). The DIME calculator on /term/ also lost 4 sliders that day: other debts (merged into "Mortgage and other debts"), college cost per child (now fixed at $100,000), existing coverage and savings (dropped), and final expenses (now fixed at $15,000). The old slider markup is kept below. -->
+<section class="band dark" id="length">
+  <div class="wrap">
+    <div class="head"><div class="kicker rv">Pick your term</div><h2 class="split" data-split>Cover your biggest years, not a day longer.</h2><p class="lede rv d1">Slide in your situation and we will line your obligations up against the available terms.</p></div>
+    <div class="tool rv s">
+      <div class="ctrls">
+        <div class="ctrl"><label for="l-age">Your age <b id="l-age-v"></b></label><input type="range" id="l-age" min="20" max="65" step="1" value="35"></div>
+        <div class="ctrl"><label for="l-kid">Youngest child's age <b id="l-kid-v"></b></label><input type="range" id="l-kid" min="-1" max="21" step="1" value="3"></div>
+        <div class="ctrl"><label for="l-mort">Years left on mortgage <b id="l-mort-v"></b></label><input type="range" id="l-mort" min="0" max="30" step="1" value="27"></div>
+      </div>
+      <div id="l-rows" class="rows"></div>
+      <div class="callout" id="l-call"></div>
+      <p class="disc">Term availability depends on age: most carriers stop offering 30-year terms in your early 50s and 20-year terms around 60 to 65.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- Old DIME calculator sliders:
+        <div class="ctrl"><label for="n-inc">Annual income <b id="n-inc-v"></b></label><input type="range" id="n-inc" min="20000" max="400000" step="5000" value="75000"></div>
+        <div class="ctrl"><label for="n-yrs">Years to replace it <b id="n-yrs-v"></b></label><input type="range" id="n-yrs" min="1" max="30" step="1" value="10"></div>
+        <div class="ctrl"><label for="n-mort">Mortgage balance <b id="n-mort-v"></b></label><input type="range" id="n-mort" min="0" max="1500000" step="10000" value="300000"></div>
+        <div class="ctrl"><label for="n-debt">Other debts <b id="n-debt-v"></b></label><input type="range" id="n-debt" min="0" max="200000" step="2500" value="15000"></div>
+        <div class="ctrl"><label for="n-kids">Children to put through college <b id="n-kids-v"></b></label><input type="range" id="n-kids" min="0" max="6" step="1" value="2"></div>
+        <div class="ctrl"><label for="n-edu">College cost per child <b id="n-edu-v"></b></label><input type="range" id="n-edu" min="0" max="250000" step="5000" value="100000"></div>
+        <div class="ctrl"><label for="n-have">Existing coverage and savings <b id="n-have-v"></b></label><input type="range" id="n-have" min="0" max="1000000" step="10000" value="50000"></div>
+        <div class="ctrl"><label for="n-fin">Final expenses <b id="n-fin-v"></b></label><input type="range" id="n-fin" min="0" max="40000" step="1000" value="15000"></div>
+-->
+<script>
+{
+const M=MPL,$=s=>document.querySelector(s);
+function len(){const age=+$('#l-age').value,kid=+$('#l-kid').value,mort=+$('#l-mort').value;
+ $('#l-age-v').textContent=age;$('#l-kid-v').textContent=kid<0?'Expecting':kid;$('#l-mort-v').textContent=mort+' yrs';
+ const kidYrs=kid>=22?0:22-Math.max(kid,0)+(kid<0?1:0),work=Math.max(0,65-age),need=Math.max(kidYrs,mort);
+ const maxT=age<=50?40:age<=55?30:age<=60?20:age<=65?15:10;
+ const terms=[10,15,20,25,30,35,40].filter(t=>t<=maxT&&t<=age+40);let pick=terms.find(t=>t>=need)||terms.at(-1);
+ const span=Math.max(40,need,work)+2,pct=v=>Math.min(100,v/span*100);
+ const row=(l,v,c,b)=>`<div class="r"><span>${l}</span><b>${v} yrs · to age ${age+v}</b><div class="bar" style="background:rgba(255,255,255,.08)"><i style="width:${pct(v)}%;background:${c}"></i></div></div>`;
+ $('#l-rows').innerHTML=row('Kids at home (to 22)',kidYrs,'#f2c38b')+row('Mortgage',mort,'#c9a7ff')+row('Working years (to 65)',work,'rgba(255,255,255,.45)')+row('Recommended term',pick,'#8ecbff');
+ $('#l-call').innerHTML=need===0?'Your big obligations are behind you. Permanent coverage like <a href="/final-expense/" style="color:#fff">final expense</a> or <a href="/whole-life/" style="color:#fff">whole life</a> may fit better.':`A <b>${pick}-year term</b> covers you to age ${age+pick}, past your ${kidYrs>=mort?'youngest child turning 22':'mortgage payoff'}.`+(pick<need?' That is the longest term usually available at your age; ask us about laddering or permanent coverage.':'');}
+['#l-age','#l-kid','#l-mort'].forEach(s=>$(s).addEventListener('input',len));len();
+}
+</script>

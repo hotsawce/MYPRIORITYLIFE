@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Indexed universal life (IUL) explained | My Priority Life</title>
-<meta name="description" content="How indexed universal life works, with an interactive illustration of cash value, retirement income and the 0% floor compared to whole life and the stock market.">
-<meta name="claude:search" content="An educational page about indexed universal life insurance from My Priority Life. Visitors use an interactive chart to watch IUL cash value grow past premiums paid, compare whole life, and see real market years against a 0% floor. Dark graphite and sky-blue design, like a fintech product page.">
+<meta name="description" content="How indexed universal life works, with an interactive illustration of cash value, retirement income and the 0% floor, compared to whole life.">
+<meta name="claude:search" content="An educational page about indexed universal life insurance from My Priority Life. Visitors use an interactive chart to watch IUL cash value grow past premiums paid and compare whole life. Dark graphite and sky-blue design, like a fintech product page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -30,9 +30,9 @@
     <h1 class="split" data-split>Market-linked growth. A 0% floor. Lifelong protection.</h1>
     <p class="lede rv d1">Indexed universal life (IUL) is permanent life insurance with a cash value that earns interest based on a market index like the S&amp;P 500. When the market rises, your cash value grows, up to a cap. When it falls, the floor keeps you from losing ground. You can access that cash, potentially tax-free, for retirement, college or anything else.</p>
     <div class="chips rv d2"><span>0% floor on index credits</span><span>Tax-advantaged cash value</span><span>Flexible premiums</span><span>Living benefits</span></div>
-    <div class="ctas rv d3" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn coral" href="#illustration">Try the interactive illustration <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="/#quote">Talk to an advisor</a></div>
+    <div class="ctas rv d3" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn coral" href="#iultool">Try the interactive illustration <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="/#quote">Talk to an advisor</a></div>
   </div>
-</section><nav class="jump" aria-label="On this page"><div class="wrap"><a href="#how">How it works</a><a href="#illustration">Interactive illustration</a><a href="#market">Market vs. IUL</a><a href="#design">Max cash vs. max death benefit</a><a href="#compare">IUL vs. whole life vs. 401(k)</a><a href="#riders">Riders</a><a href="#faq">FAQ</a></div></nav>
+</section><nav class="jump" aria-label="On this page"><div class="wrap"><a href="#how">How it works</a><a href="#illustration">Interactive illustration</a><a href="#design">Max cash vs. max death benefit</a><a href="#compare">IUL vs. whole life vs. 401(k)</a><a href="#riders">Living benefits</a><a href="#faq">FAQ</a></div></nav>
 <section class="band" id="how">
   <div class="wrap">
     <div class="head"><div class="kicker rv">How it works</div><h2 class="split" data-split>Four moving parts, one simple idea.</h2><p class="lede rv d1">Every dollar you put in pays for your insurance first. Everything left over builds cash value that is credited with index-linked interest each year.</p></div>
@@ -47,47 +47,30 @@
 
 <section class="band dark" id="illustration">
   <div class="wrap">
-    <div class="head"><div class="kicker rv">Interactive illustration</div><h2 class="split" data-split>Watch your cash value overtake every dollar you paid.</h2><p class="lede rv d1">Press play or drag the timeline. Change the premium, the design and the assumed rate to see how an IUL can grow, then turn into tax-free retirement income. Compare it to whole life with one tap.</p></div>
-    <div class="tool rv s" id="iultool">
+    <div class="head"><div class="kicker rv">Interactive illustration</div><h2 class="split" data-split>Watch your cash value overtake every dollar you paid.</h2><p class="lede rv d1">Press play or drag the timeline to watch premiums paid and cash value year by year. Then turn on the death benefit, a whole life comparison or retirement income.</p></div>
+    <div class="tool fit rv s" id="iultool">
       <div class="top">
         <div><h3>IUL growth and income</h3><div class="sub" id="iulsub">Hypothetical, for education only</div></div>
-        <div class="seg" role="group" aria-label="Policy design"><button type="button" data-mode="cash" aria-pressed="true">Max cash value</button><button type="button" data-mode="db" aria-pressed="false">Max death benefit</button></div>
+        <div class="topr">
+          <div class="toggles" aria-label="Show on chart">
+            <label class="chk" style="--c:#c9a7ff"><input type="checkbox" id="t-db">Death benefit</label>
+            <label class="chk" style="--c:#f2c38b"><input type="checkbox" id="t-wl">Whole life</label>
+            <label class="chk" style="--c:#7ee0b5"><input type="checkbox" id="t-inc">Income at 66</label>
+          </div>
+          <div class="seg" role="group" aria-label="Policy design"><button type="button" data-mode="cash" aria-pressed="true">Max cash value</button><button type="button" data-mode="db" aria-pressed="false">Max death benefit</button></div>
+        </div>
       </div>
       <div class="ctrls">
-        <div class="ctrl"><label for="i-prem">Annual premium <b id="i-prem-v"></b></label><input type="range" id="i-prem" min="2400" max="36000" step="600" value="6000"></div>
+        <div class="ctrl"><label for="i-prem">Premium <b id="i-prem-v"></b></label><input type="range" id="i-prem" min="75" max="3000" step="25" value="100"></div>
         <div class="ctrl"><label for="i-age">Starting age <b id="i-age-v"></b></label><input type="range" id="i-age" min="25" max="55" step="1" value="35"></div>
-        <div class="ctrl"><label for="i-rate">Assumed index credit <b id="i-rate-v"></b></label><input type="range" id="i-rate" min="4" max="8" step="0.1" value="6.5"></div>
+        <div class="ctrl"><label for="i-rate">Index credit <b id="i-rate-v"></b></label><input type="range" id="i-rate" min="4" max="8" step="0.1" value="6.5"></div>
       </div>
-      <div class="toggles" style="margin-bottom:14px">
-        <label class="chk" style="--c:#f2c38b"><input type="checkbox" id="t-wl" checked>Compare whole life</label>
-        <label class="chk" style="--c:#7ee0b5"><input type="checkbox" id="t-inc" checked>Take retirement income at 66</label>
-        <label class="chk" style="--c:#c9a7ff"><input type="checkbox" id="t-db">Show death benefit</label>
-      </div>
-      <svg class="chart" id="iulchart" role="img" aria-label="Line chart of premiums paid, IUL cash value, whole life cash value and retirement income by age"></svg>
-      <div class="timebar" style="display:flex;gap:12px;align-items:center"><button class="btn coral" id="i-play" type="button" style="min-height:44px;padding:0 20px">Play</button><input type="range" id="i-time" min="0" max="55" step="1" value="0" aria-label="Timeline: age"></div>
+      <svg class="chart" id="iulchart" role="img" aria-label="Line chart of premiums paid and IUL cash value by age, with optional death benefit, whole life and retirement income"></svg>
+      <div class="timebar"><button class="btn coral" id="i-play" type="button">Play</button><input type="range" id="i-time" min="0" max="55" step="1" value="0" aria-label="Timeline: age"></div>
       <div class="readout" id="iulread"></div>
       <div class="callout" id="iulcall"></div>
-      <p class="disc">Hypothetical illustration for education only, not a policy illustration or offer. Assumes level annual premiums to age 65, a constant credited rate, simplified insurance charges, and annual tax-free income taken as withdrawals and loans from age 66 to 90. Whole life comparison assumes the same premium with a 4.75% non-guaranteed dividend-inclusive growth rate. Actual policies have caps, participation rates, loan costs and charges that vary by carrier, and credited rates change every year. Ask us for a personalized, carrier-issued illustration.</p>
     </div>
-  </div>
-</section>
-
-<section class="band" id="market">
-  <div class="wrap">
-    <div class="head"><div class="kicker rv">Market vs. IUL</div><h2 class="split" data-split>Keep the good years. Skip the bad ones.</h2><p class="lede rv d1">Real S&amp;P 500 years, including 2008's 38% crash and 2022's 19% drop. An IUL credits the gain up to a cap in up years and 0% in down years, so a crash never takes back what you have already earned.</p></div>
-    <div class="tool light rv s">
-      <div class="top"><div><h3>$100,000 through real market years</h3><div class="sub">S&amp;P 500 price return vs. IUL index credits with a 0% floor</div></div></div>
-      <div class="ctrls">
-        <div class="ctrl"><label for="m-cap">Cap rate <b id="m-cap-v"></b></label><input type="range" id="m-cap" min="8" max="14" step="0.5" value="10"></div>
-        <div class="ctrl"><label for="m-start">Start year <b id="m-start-v"></b></label><input type="range" id="m-start" min="2000" max="2015" step="1" value="2000"></div>
-        <div class="ctrl"><label>Floor <b>0%</b></label><div class="sub" style="margin-top:14px">Down years credit 0%, never a loss.</div></div>
-      </div>
-      <svg class="chart" id="mbars" role="img" aria-label="Bars of yearly market returns and IUL credits"></svg>
-      <svg class="chart" id="mline" role="img" aria-label="Growth of $100,000 in the market, an IUL and whole life"></svg>
-      <div class="readout" id="mread"></div>
-      <div class="callout" id="mcall"></div>
-      <p class="disc">S&amp;P 500 annual price returns (dividends excluded, since IUL index credits exclude dividends). IUL line shows index credits only with 100% participation, before policy charges. Whole life line assumes a steady 4.5% dividend-inclusive rate. Past performance does not predict future results; caps and participation rates vary by carrier and can change.</p>
-    </div>
+    <p class="disc">Hypothetical illustration for education only, not a policy illustration or offer. Assumes level premiums to age 65, a constant credited rate, simplified insurance charges, and, when turned on, annual tax-free income taken as withdrawals and loans from age 66 to 90. Whole life comparison assumes the same premium with a 4.75% non-guaranteed dividend-inclusive growth rate. Actual policies have caps, participation rates, loan costs and charges that vary by carrier, and credited rates change every year. Ask us for a personalized, carrier-issued illustration.</p>
   </div>
 </section>
 
@@ -125,7 +108,7 @@
 </section>
 <section class="band alt" id="riders">
   <div class="wrap">
-    <div class="head"><div class="kicker rv">Riders and living benefits</div><h2 class="split" data-split>Riders that make this policy work harder.</h2><p class="lede rv d1">Riders are optional add-ons. Availability and cost vary by carrier and state, which is exactly why we shop 40+ carriers for you. <a href="/riders/">See every rider</a>.</p></div>
+    <div class="head"><div class="kicker rv">Living benefits</div><h2 class="split" data-split>Coverage you can use while you are living.</h2><p class="lede rv d1">Living benefits let you access part of your death benefit early after a qualifying terminal, chronic or critical illness. Terms and availability vary by carrier and state, which is why we compare 40+ carriers for you. <a href="/riders/">How living benefits work</a>.</p></div>
     <div class="rgrid" id="ridergrid" data-product="iul"></div>
   </div>
 </section><section class="faq" id="faq">
@@ -203,8 +186,8 @@ const S={mode:'cash'};
 const prem=$('#i-prem'),age=$('#i-age'),rate=$('#i-rate'),time=$('#i-time'),svg=$('#iulchart');
 const tWL=$('#t-wl'),tInc=$('#t-inc'),tDB=$('#t-db');
 let R,W;
-function calc(){const a0=+age.value,P=+prem.value,r=+rate.value/100;
- $('#i-prem-v').textContent=M.money(P)+'/yr';$('#i-age-v').textContent=a0;$('#i-rate-v').textContent=(+rate.value).toFixed(1)+'%';
+function calc(){const a0=+age.value,P=+prem.value*12,r=+rate.value/100;
+ $('#i-prem-v').textContent=M.money(+prem.value)+'/mo';$('#i-age-v').textContent=a0;$('#i-rate-v').textContent=(+rate.value).toFixed(1)+'%';
  R=iulRun(a0,P,r,S.mode,tInc.checked);W=wlRun(a0,P,tInc.checked);
  time.max=R.out.length-1;if(+time.value>+time.max)time.value=time.max;}
 function draw(){const o=R.out,i=+time.value,cur=o[i],w=W.out[i];
@@ -213,22 +196,25 @@ function draw(){const o=R.out,i=+time.value,cur=o[i],w=W.out[i];
   {color:'rgba(255,255,255,.55)',data:o.map(d=>d.pc),dash:1,w:2},
   {color:'#f2c38b',data:W.out.map(d=>d.cv),off:!tWL.checked},
   {color:'#7ee0b5',data:o.map(d=>d.ic),area:.12,off:!tInc.checked},
-  {color:'#c9a7ff',data:o.map(d=>d.db),off:!tDB.checked,w:2},
+  {color:'#c9a7ff',data:o.map(d=>d.db),off:!tDB.checked,w:3.5},
   {color:'#8ecbff',data:o.map(d=>d.cv),area:.18,w:3.5}];
  const marks=[];if(be>=0)marks.push({i:be,v:o[be].cv,color:'#8ecbff',up:30,label:'IUL passes premiums, age '+o[be].a});
  if(tWL.checked&&bw>=0)marks.push({i:bw,v:W.out[bw].cv,color:'#f2c38b',label:'Whole life breakeven, age '+W.out[bw].a,below:1});
  const incStart=o.findIndex(d=>d.ic>0);
- M.chart(svg,{xs:o.map(d=>d.a),cursor:i,series:ser,markers:marks,xfmt:a=>'Age '+a,
+ M.chart(svg,{fit:1,xs:o.map(d=>d.a),cursor:i,series:ser,markers:marks,xfmt:a=>'Age '+a,
   bands:tInc.checked&&incStart>0?[{from:incStart,to:o.length-1,fill:'rgba(126,224,181,.06)',label:'Retirement income',ink:'rgba(126,224,181,.8)'}]:[]});
  const cell=(c,l,v)=>`<div><small><i style="background:${c}"></i>${l}</small><b>${v}</b></div>`;
- $('#iulread').innerHTML=cell('#fff','Age',cur.a)+cell('rgba(255,255,255,.55)','Premiums paid',M.money(cur.pc))+cell('#8ecbff','IUL cash value',M.money(cur.cv))+
-  (tWL.checked?cell('#f2c38b','Whole life cash value',M.money(w.cv)):cell('#c9a7ff','Death benefit',M.money(cur.db)))+cell('#7ee0b5','Income taken',M.money(cur.ic));
+ const cells=[cell('#fff','Age',cur.a),cell('rgba(255,255,255,.55)','Premiums paid',M.money(cur.pc)),cell('#8ecbff','IUL cash value',M.money(cur.cv))];
+ if(tDB.checked)cells.push(cell('#c9a7ff','Death benefit',M.money(cur.db)));
+ if(tWL.checked)cells.push(cell('#f2c38b','Whole life cash',M.money(w.cv)));
+ if(tInc.checked)cells.push(cell('#7ee0b5','Income taken',M.money(cur.ic)));
+ const rd=$('#iulread');rd.style.setProperty('--n',cells.length);rd.innerHTML=cells.join('');
  let msg='';
  if(be>=0)msg=`In this example, IUL cash value passes everything you paid in at <b>age ${o[be].a}</b>`+(tWL.checked&&bw>=0?`, versus age ${W.out[bw].a} for whole life`:'')+'. ';
  if(tInc.checked&&R.D>0)msg+=`From ${o[incStart].a} to 90 it could fund about <b>${M.money(R.D)} a year</b> in tax-free income`+(tWL.checked?` (whole life: about ${M.money(W.D)} a year)`:'')+`, ${M.money(R.D*(o.length-incStart))} in total.`;
  if(cur.cv>cur.pc&&cur.pc>0&&!tInc.checked)msg+=` At age ${cur.a}, your cash value is ${(cur.cv/cur.pc).toFixed(1)}x what you paid.`;
  $('#iulcall').innerHTML=msg||'Drag the timeline to see your numbers year by year.';
- $('#iulsub').textContent=(S.mode==='cash'?'Max cash value design':'Max death benefit design')+' · '+(+rate.value).toFixed(1)+'% assumed credit · hypothetical';
+ $('#iulsub').textContent=(S.mode==='cash'?'Max cash value':'Max death benefit')+' · '+M.money(+prem.value*12)+'/yr · '+(+rate.value).toFixed(1)+'% credit · hypothetical';
 }
 const all=()=>{calc();draw()};
 [prem,age,rate].forEach(e=>e.addEventListener('input',all));[tWL,tInc,tDB].forEach(e=>e.addEventListener('change',all));
@@ -237,32 +223,6 @@ calc();const pl=M.player(time,$('#i-play'),draw);draw();
 new ResizeObserver(draw).observe(svg.parentNode);
 M.onView(svg,()=>{if(!M.still)pl.play();else{time.value=time.max;draw()}});
 
-/* ---------- Market vs IUL ---------- */
-const SP={2000:-10.14,2001:-13.04,2002:-23.37,2003:26.38,2004:8.99,2005:3.00,2006:13.62,2007:3.53,2008:-38.49,2009:23.45,2010:12.78,2011:0.00,2012:13.41,2013:29.60,2014:11.39,2015:-0.73,2016:9.54,2017:19.42,2018:-6.24,2019:28.88,2020:16.26,2021:26.89,2022:-19.44,2023:24.23,2024:23.31};
-const cap=$('#m-cap'),st=$('#m-start'),bars=$('#mbars'),ml=$('#mline');
-function mdraw(){const c=+cap.value,s0=+st.value;$('#m-cap-v').textContent=c+'%';$('#m-start-v').textContent=s0;
- const yrs=Object.keys(SP).map(Number).filter(y=>y>=s0);
- const mk=[100000],iu=[100000],wl=[100000];
- yrs.forEach(y=>{const r=SP[y];mk.push(mk.at(-1)*(1+r/100));iu.push(iu.at(-1)*(1+Math.min(Math.max(r,0),c)/100));wl.push(wl.at(-1)*1.045)});
- /* bars */
- const Wd=Math.max(300,bars.clientWidth||bars.parentNode.clientWidth),H=Wd<560?170:200,L=Wd<560?44:58,Rr=12,T=12,B=24,mx=40;
- bars.setAttribute('viewBox',`0 0 ${Wd} ${H}`);bars.setAttribute('height',H);
- const y=v=>T+(H-T-B)*(1-(v+mx)/(2*mx)),bw=(Wd-L-Rr)/yrs.length;
- let g=`<line x1="${L}" x2="${Wd-Rr}" y1="${y(0)}" y2="${y(0)}" stroke="#c9ced6"/><line x1="${L}" x2="${Wd-Rr}" y1="${y(c)}" y2="${y(c)}" stroke="#16191f" stroke-dasharray="4 4" stroke-opacity=".5"/><text x="${Wd-Rr}" y="${y(c)-5}" text-anchor="end">${c}% cap</text>`;
- [-40,-20,0,20,40].forEach(v=>g+=`<text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}%</text>`);
- yrs.forEach((yr,i)=>{const r=SP[yr],cr=Math.min(Math.max(r,0),c),x0=L+i*bw+bw*.12,w=bw*.36;
-  g+=`<rect x="${x0}" y="${Math.min(y(r),y(0))}" width="${w}" height="${Math.max(1,Math.abs(y(r)-y(0)))}" rx="2" fill="${r<0?'#e5484d':'#b6bcc6'}"><title>${yr}: market ${r}%</title></rect>`;
-  const hh=Math.max(4,y(0)-y(cr));g+=`<rect x="${x0+w+bw*.04}" y="${y(0)-hh-1}" width="${w}" height="${hh}" rx="2" fill="#2f7fd0"><title>${yr}: IUL credit ${cr.toFixed(1)}%</title></rect>`;
-  if(i%Math.ceil(yrs.length/(Wd<560?6:13))===0)g+=`<text x="${x0+w}" y="${H-6}" text-anchor="middle">${yr}</text>`});
- bars.innerHTML=g;
- M.chart(ml,{xs:[s0-1,...yrs].map(v=>v+1),cursor:yrs.length,grid:'#eceef2',cursorColor:'rgba(0,0,0,0)',dotRing:'#fff',
-  series:[{color:'#b6bcc6',data:mk,w:2.5},{color:'#d9a35b',data:wl,w:2.5,dash:1},{color:'#2f7fd0',data:iu,area:.08,w:3.5}]});
- const worst=yrs.reduce((a,b)=>SP[b]<SP[a]?b:a,yrs[0]),neg=yrs.filter(y=>SP[y]<0).length;
- const cell=(cl,l,v)=>`<div><small><i style="background:${cl}"></i>${l}</small><b>${v}</b></div>`;
- $('#mread').innerHTML=cell('#b6bcc6','Market (price only)',M.money(mk.at(-1)))+cell('#2f7fd0','IUL index credits',M.money(iu.at(-1)))+cell('#d9a35b','Whole life at 4.5%',M.money(wl.at(-1)))+cell('#e5484d','Down years',neg+' of '+yrs.length)+cell('#16191f','Worst year',worst+': '+SP[worst]+'%');
- $('#mcall').innerHTML=`In ${worst} the market fell <b>${SP[worst]}%</b>. The IUL credited <b>0%</b> and kept every dollar it had already earned. Over ${yrs.length} years with a ${c}% cap, the IUL ${iu.at(-1)>=mk.at(-1)?'<b>beat</b>':'trailed'} the market's price return with ${neg} fewer losing years.`;
-}
-[cap,st].forEach(e=>e.addEventListener('input',mdraw));mdraw();new ResizeObserver(mdraw).observe(bars.parentNode);
 
 }
 </script>
