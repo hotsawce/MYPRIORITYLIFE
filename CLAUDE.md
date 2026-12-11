@@ -89,10 +89,11 @@ Each is a static `index.html` that loads `/assets/pages.css` and `/assets/site.j
 
 ## Content facts
 - Phone: (617) 545-3441, shown in the nav, the quote section and the footer.
+- Email: info@myprioritylife.com (quote section and every footer).
 - Office hours: Mon–Fri 8 AM–7 PM ET, Sat 10 AM–5 PM ET (quote section and every footer).
 
 ## Open items
-- Josh's email, agency license/NPN numbers and a real logo.
+- Agency license/NPN numbers and a real logo.
 - Real carrier logo image files.
 - Privacy policy and terms pages.
 - Wire the quote form to a lead destination, most likely a GoHighLevel webhook. Cloudflare has no built-in form inbox.
