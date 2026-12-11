@@ -282,6 +282,11 @@ footer .legal{padding-top:30px;font-size:12.5px;line-height:1.7;color:rgba(255,2
 .device .foot{padding:14px 22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute)}
 @media(max-width:940px){.iq .grid{grid-template-columns:minmax(0,1fr)}.iq .side{position:static}.device iframe{height:900px}}
 
+
+.mbar{display:none}
+@media(max-width:700px){.mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:65;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px;border-radius:999px;background:rgba(11,12,15,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 20px 40px -15px rgba(0,0,0,.6);transform:translateY(140%);transition:transform .5s var(--ease)}
+.mbar.show{transform:none}.mbar a{min-height:48px;justify-content:center;font-size:15px}footer{padding-bottom:110px}}
+
 /* reveal */
 .rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .rv.l{transform:translateX(-50px)}.rv.r{transform:translateX(50px)}.rv.s{transform:scale(.94)}
@@ -601,6 +606,7 @@ footer .legal{padding-top:30px;font-size:12.5px;line-height:1.7;color:rgba(255,2
 </section>
 </main>
 
+<div class="mbar" id="mbar"><a class="btn ghost" href="tel:+16175453441">Call now</a><a class="btn coral" href="#instant-quote">Instant quote</a></div>
 <footer>
   <div class="wrap">
     <div class="top">
@@ -710,7 +716,8 @@ document.querySelectorAll('.rv,[data-split],.vis,.how,.cmp>div,[data-count]').fo
 
 /* header + progress */
 const hdr=$('#hdr'),prog=$('#prog');
-const onScroll=()=>{const y=scrollY;hdr.classList.toggle('solid',y>40);const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${h>0?y/h:0})`};
+const mbar=$('#mbar');
+const onScroll=()=>{const y=scrollY;hdr.classList.toggle('solid',y>40);mbar.classList.toggle('show',y>innerHeight*.8);const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${h>0?y/h:0})`};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 /* menu */
