@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en" data-pal="graphite">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Priority Life</title>
+<meta name="claude:search" content="A single-page marketing website for My Priority Life, an independent life insurance brokerage. Visitors read about final expense, whole life, indexed universal life and term coverage, see trust figures and a moving strip of partner carriers, and request a quote. Graphite and white design with a sky-blue accent with scroll-triggered motion, like a modern fintech landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --ink:#0f1214; --mute:#5b6168; --bg:#ffffff; --on:#ffffff;
+  /* Palette A: Bordeaux */
+  --blue:#6e1530; --deep:#22070f; --tint:#f8f1ef; --line:#eadfdc; --coral:#e9b98f; --coral2:#f0c9a6; --onacc:#2a0a12;
+  --soft:#f0c9a6; --area:rgba(233,185,143,.22); --bar:#e6cfc7; --glow:#9b2447; --shadow:rgba(40,5,15,.55); --ring:rgba(110,21,48,.15); --accglow:rgba(233,185,143,.55); --pri:#6e1530;
+  --r:22px; --max:1240px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:"Schibsted Grotesk",Inter,sans-serif;line-height:1.05;margin:0;letter-spacing:-.025em}
+h1{font-size:clamp(40px,6.4vw,84px);font-weight:800;letter-spacing:-.04em}
+h2{font-size:clamp(32px,4.4vw,56px);font-weight:700}
+h3{font-size:clamp(22px,2.2vw,28px);font-weight:700}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .3s var(--ease),background .3s,box-shadow .3s}
+.btn svg{transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.btn.coral{background:var(--coral);color:var(--onacc);box-shadow:0 10px 30px -10px var(--accglow)}
+.btn.coral:hover{transform:translateY(-2px)}
+.btn.ghost{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.btn.ghost:hover{background:rgba(255,255,255,.18)}
+.btn.dark{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:8px}
+.lede{font-size:clamp(17px,1.5vw,20px);color:var(--mute);max-width:60ch}
+.kicker{font:600 15px Inter,sans-serif;color:var(--pri);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:28px;height:2px;background:currentColor}
+
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,box-shadow .4s,color .4s;color:#fff}
+header.solid{background:rgba(255,255,255,.86);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);box-shadow:0 1px 0 var(--line);color:var(--ink)}
+.nav{display:flex;align-items:center;gap:28px;height:76px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font:800 21px "Schibsted Grotesk",sans-serif;letter-spacing:-.03em}
+.brand svg{flex:none}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 14px;border-radius:999px;opacity:.85;transition:opacity .2s,background .2s}
+.links a:hover{opacity:1;background:rgba(127,127,127,.12)}
+.nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+.navphone{font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+.links a,.brand,.btn{white-space:nowrap}
+@media(max-width:1180px){.navphone{display:none}.links a{padding:10px 10px}}
+.menu{display:none;margin-left:auto;background:none;border:0;color:inherit;width:44px;height:44px;cursor:pointer}
+@media(max-width:940px){
+  .links{position:fixed;inset:76px 0 auto;flex-direction:column;background:#fff;color:var(--ink);padding:12px 18px 22px;box-shadow:0 20px 40px -20px rgba(0,0,0,.3);transform:translateY(-8px);opacity:0;pointer-events:none;transition:.3s var(--ease)}
+  .links.open{opacity:1;transform:none;pointer-events:auto}
+  .links a{font-size:18px;padding:14px 8px}
+  .menu{display:block}
+  .nav>.btn,.navphone{display:none}
+}
+
+/* hero */
+.hero{position:relative;background:var(--blue);color:#fff;padding:150px 0 110px;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:900px;height:900px;border-radius:50%;background:radial-gradient(closest-side,var(--glow) 0%,transparent 70%);z-index:-1;opacity:.9}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(180deg,#000 0%,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 85%)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:56px;align-items:center}
+.hero h1 span{display:block}
+.hero .lede{color:rgba(255,255,255,.8);margin:26px 0 36px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.badges{display:flex;flex-wrap:wrap;gap:22px;margin-top:44px;font-size:14px;color:rgba(255,255,255,.78)}
+.badges span{display:flex;align-items:center;gap:8px}
+.badges svg{color:var(--soft)}
+@media(max-width:940px){.hero{padding:120px 0 80px}.hero .grid{grid-template-columns:minmax(0,1fr)}}
+
+/* quote engine card */
+.engine{position:relative;background:#fff;color:var(--ink);border-radius:28px;padding:26px;box-shadow:0 40px 80px -30px var(--shadow),0 0 0 1px rgba(255,255,255,.2);transform:perspective(1400px) rotateY(-6deg) rotateX(3deg);transition:transform .8s var(--ease)}
+.engine:hover{transform:none}
+.engine .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.engine .top b{font:700 17px "Schibsted Grotesk",sans-serif}
+.live{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--mute)}
+.live i{width:8px;height:8px;border-radius:50%;background:#19c37d;box-shadow:0 0 0 0 rgba(25,195,125,.6);animation:ping 1.8s infinite}
+@keyframes ping{to{box-shadow:0 0 0 10px rgba(25,195,125,0)}}
+.engine .meta{font-size:13.5px;color:var(--mute);padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.4fr) auto;gap:14px;align-items:center;padding:11px 12px;border-radius:14px;font-size:14.5px;transition:background .4s}
+.row .n{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .bar{height:8px;border-radius:9px;background:var(--tint);overflow:hidden}
+.row .bar i{display:block;height:100%;width:0;border-radius:9px;background:var(--bar);transition:width 1.3s var(--ease)}
+.row .p{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.row.best{background:var(--tint)}
+.row.best .bar i{background:var(--blue)}
+.row.best .p{color:var(--blue)}
+.tag{font-size:11.5px;font-weight:700;color:#fff;background:var(--coral);padding:3px 8px;border-radius:99px;margin-left:8px;vertical-align:2px}
+.engine .foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mute)}
+.engine .foot strong{color:var(--ink);font:800 26px "Schibsted Grotesk",sans-serif;letter-spacing:-.03em}
+.float{position:absolute;background:#fff;color:var(--ink);border-radius:16px;padding:12px 16px;font-size:13.5px;box-shadow:0 20px 40px -18px rgba(0,0,0,.45);display:flex;gap:10px;align-items:center;animation:bob 6s ease-in-out infinite}
+.float b{display:block;font:700 15px "Schibsted Grotesk",sans-serif}
+.float .dot{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--tint);color:var(--blue);flex:none}
+.f1{left:-34px;bottom:-26px}
+.f2{right:-22px;top:-30px;animation-delay:-3s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@media(max-width:600px){.f1{left:8px;bottom:-34px}.f2{display:none}.sample{margin-top:56px}.engine{transform:none;padding:18px}.row{grid-template-columns:minmax(0,1fr) auto}.row .bar{display:none}}
+.sample{font-size:12.5px;color:rgba(255,255,255,.6);margin-top:46px;text-align:right}
+
+/* ticker */
+.ticker{background:var(--deep);color:#fff;overflow:hidden;padding:20px 0;border-block:1px solid rgba(255,255,255,.08)}
+.ticker .t{display:flex;gap:46px;width:max-content;animation:slide 38s linear infinite;font:600 clamp(18px,2vw,24px) "Schibsted Grotesk",sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.ticker .t span{display:flex;align-items:center;gap:46px}
+.ticker .t span::after{content:"";width:9px;height:9px;background:var(--coral);transform:rotate(45deg)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* stats */
+.stats{padding:110px 0 30px}
+.stats .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:56px}
+.statgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.stat{padding:34px 26px 10px 0;border-right:1px solid var(--line);margin-right:26px}
+.stat:last-child{border-right:0;margin-right:0}
+.stat .num{font:800 clamp(38px,4.4vw,64px) "Schibsted Grotesk",sans-serif;letter-spacing:-.05em;line-height:1;color:var(--blue);white-space:nowrap}
+.stat .lbl{margin-top:14px;font-weight:600}
+.stat .sub{font-size:14.5px;color:var(--mute);margin-top:4px}
+@media(max-width:860px){.stats .head{grid-template-columns:minmax(0,1fr)}.statgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0;margin-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line);padding-bottom:30px}}
+
+/* products overview */
+.products{padding:110px 0}
+.products .head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:48px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;min-height:360px;padding:26px;border-radius:var(--r);background:var(--tint);text-decoration:none;overflow:hidden;transition:transform .5s var(--ease),background .5s,color .5s}
+.card .ic{width:54px;height:54px;border-radius:16px;background:#fff;color:var(--blue);display:grid;place-items:center;margin-bottom:auto;transition:.5s var(--ease)}
+.card h3{margin:28px 0 10px}
+.card p{color:var(--mute);font-size:15px;transition:color .5s}
+.card .go{margin-top:22px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--blue);transition:color .5s}
+.card .for{position:absolute;top:26px;right:26px;font-size:12.5px;font-weight:600;color:var(--mute);transition:color .5s}
+.card:hover{background:var(--blue);color:#fff;transform:translateY(-6px)}
+.card:hover p,.card:hover .go,.card:hover .for{color:rgba(255,255,255,.85)}
+.card:hover .ic{background:rgba(255,255,255,.14);color:#fff;transform:rotate(-8deg) scale(1.06)}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}.card{min-height:280px}}
+
+/* product detail */
+.prod{padding:120px 0;border-top:1px solid var(--line);position:relative}
+.prod:nth-of-type(even){background:var(--tint)}
+.prod .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,90px);align-items:center}
+.prod.flip .vis{order:-1}
+.prod .lede{margin:22px 0 30px}
+.points{list-style:none;padding:0;margin:0 0 34px;display:grid;gap:14px}
+.points li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start}
+.points li svg{color:var(--blue);margin-top:2px}
+.points b{font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-radius:16px;overflow:hidden;margin-bottom:34px}
+.facts div{background:var(--bg);padding:16px 18px}
+.prod:nth-of-type(even) .facts div{background:var(--tint)}
+.facts small{display:block;font-size:13px;color:var(--mute)}
+.facts b{font:700 18px "Schibsted Grotesk",sans-serif}
+.vis{position:relative;background:var(--deep);color:#fff;border-radius:28px;padding:clamp(22px,3vw,36px);min-height:440px;display:flex;flex-direction:column;overflow:hidden}
+.vis .cap{display:flex;justify-content:space-between;font-size:14px;color:rgba(255,255,255,.7);margin-bottom:8px}
+.vis .big{font:800 clamp(30px,3.4vw,44px) "Schibsted Grotesk",sans-serif;letter-spacing:-.04em}
+.vis svg.chart{width:100%;height:auto;margin-top:auto;overflow:visible}
+.vis .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:rgba(255,255,255,.75);margin-top:16px}
+.vis .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.draw{stroke-dasharray:var(--len,1200);stroke-dashoffset:var(--len,1200);transition:stroke-dashoffset 2.2s var(--ease)}
+.in .draw{stroke-dashoffset:0}
+.fade{opacity:0;transition:opacity 1s 1.2s}
+.in .fade{opacity:1}
+@media(max-width:900px){.prod .grid{grid-template-columns:minmax(0,1fr)}.prod.flip .vis{order:0}.vis{min-height:360px}}
+@media(max-width:520px){.facts{grid-template-columns:minmax(0,1fr)}}
+
+/* final expense vis */
+.checks{display:grid;gap:12px;margin-top:auto}
+.checks div{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);opacity:0;transform:translateX(30px);transition:.8s var(--ease)}
+.in .checks div{opacity:1;transform:none}
+.checks div:nth-child(2){transition-delay:.15s}.checks div:nth-child(3){transition-delay:.3s}.checks div:nth-child(4){transition-delay:.45s}
+.checks i{width:30px;height:30px;border-radius:50%;background:#19c37d;display:grid;place-items:center;flex:none}
+.checks span{flex:1}
+.checks small{color:rgba(255,255,255,.6)}
+
+/* how */
+.how{background:var(--deep);color:#fff;padding:130px 0;overflow:hidden}
+.how .lede{color:rgba(255,255,255,.7);margin-top:20px}
+.steps{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:70px}
+.track{position:absolute;left:0;right:0;top:27px;height:2px;background:rgba(255,255,255,.12)}
+.track i{display:block;height:100%;width:0;background:var(--coral);transition:width 2s var(--ease)}
+.how.in .track i{width:100%}
+.step .orb{position:relative;width:56px;height:56px;border-radius:50%;background:var(--blue);display:grid;place-items:center;box-shadow:0 0 0 8px var(--deep);margin-bottom:30px}
+.step h3{margin-bottom:12px}
+.step p{color:rgba(255,255,255,.7)}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr);gap:40px}.track{display:none}}
+
+/* compare */
+.why{padding:130px 0}
+.why .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,6vw,90px);align-items:center}
+.cmp{display:grid;gap:26px}
+.cmp .h{display:flex;justify-content:space-between;font-weight:600;margin-bottom:10px}
+.cmp .h span:last-child{color:var(--mute);font-weight:500;font-size:15px}
+.cbar{height:54px;border-radius:14px;background:var(--tint);overflow:hidden}
+.cbar i{display:flex;align-items:center;padding-left:18px;height:100%;width:0;border-radius:14px;background:var(--bar);color:var(--ink);font-weight:600;font-size:14.5px;white-space:nowrap;transition:width 1.6s var(--ease)}
+.cbar.us i{background:var(--blue);color:#fff}
+.in .cbar i{width:var(--w)}
+.why .note{font-size:13px;color:var(--mute);margin-top:6px}
+@media(max-width:900px){.why .grid{grid-template-columns:minmax(0,1fr)}}
+
+/* carriers */
+.carriers{padding:110px 0 120px;background:var(--tint);overflow:hidden}
+.carriers .head{text-align:center;max-width:760px;margin:0 auto 56px}
+.carriers .head .kicker{justify-content:center}
+.carriers .head .lede{margin:18px auto 0}
+.marq{display:flex;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marq+.marq{margin-top:16px}
+.marq .t{display:flex;gap:16px;width:max-content;animation:slide 60s linear infinite;padding-right:16px}
+.marq.rev .t{animation-direction:reverse;animation-duration:70s}
+.marq:hover .t{animation-play-state:paused}
+.logo{flex:none;display:grid;place-items:center;width:230px;height:104px;padding:0 22px;border-radius:18px;background:#fff;box-shadow:0 1px 0 var(--line);color:#2b3045;text-align:center;filter:grayscale(1);opacity:.78;transition:filter .4s,opacity .4s,transform .4s var(--ease)}
+.logo:hover{filter:none;opacity:1;transform:translateY(-3px)}
+.logo img{max-width:100%;max-height:56px}
+.wm{line-height:1.05}
+.carriers .more{text-align:center;margin-top:40px;color:var(--mute);font-size:15px}
+
+/* faq */
+.faq{padding:130px 0}
+.faq .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,90px)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:24px 0;font:600 clamp(18px,1.6vw,21px) "Schibsted Grotesk",sans-serif;letter-spacing:-.015em}
+summary::-webkit-details-marker{display:none}
+summary .pm{flex:none;width:36px;height:36px;border-radius:50%;background:var(--tint);display:grid;place-items:center;transition:transform .4s var(--ease),background .3s}
+details[open] summary .pm{transform:rotate(45deg);background:var(--blue);color:#fff}
+details p{padding:0 50px 26px 0;color:var(--mute)}
+@media(max-width:900px){.faq .grid{grid-template-columns:minmax(0,1fr)}}
+
+/* cta */
+.cta{background:var(--blue);color:#fff;padding:120px 0;position:relative;overflow:hidden;isolation:isolate}
+.cta::before{content:"";position:absolute;left:-200px;bottom:-400px;width:900px;height:900px;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent 70%);z-index:-1}
+.cta .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,90px);align-items:center}
+.cta .lede{color:rgba(255,255,255,.8);margin-top:22px}
+.contact{margin-top:36px;display:grid;gap:10px;font-size:15px;color:rgba(255,255,255,.85)}
+form{background:#fff;color:var(--ink);border-radius:28px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;box-shadow:0 40px 80px -30px var(--shadow)}
+form h3{grid-column:1/-1;margin-bottom:6px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+label.full{grid-column:1/-1}
+input,select{font:16px Inter,sans-serif;height:52px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:#fafbff;color:var(--ink);transition:border .2s,box-shadow .2s}
+input:focus,select:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px var(--ring)}
+form .btn{grid-column:1/-1;justify-content:center;margin-top:6px}
+form .fine{grid-column:1/-1;font-size:12.5px;color:var(--mute)}
+.ok{grid-column:1/-1;display:none;padding:16px;border-radius:14px;background:#e8f8f0;color:#0d6b44;font-weight:600}
+@media(max-width:900px){.cta .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+
+/* footer */
+footer{background:var(--deep);color:rgba(255,255,255,.7);padding:80px 0 40px;font-size:14.5px}
+footer .top{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:40px;padding-bottom:50px;border-bottom:1px solid rgba(255,255,255,.1)}
+footer .brand{color:#fff;margin-bottom:16px}
+footer h4{color:#fff;font-size:15px;margin-bottom:16px;letter-spacing:0}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+footer .legal{padding-top:30px;font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.5);display:grid;gap:12px}
+.mega{font:800 clamp(64px,15vw,220px) "Schibsted Grotesk",sans-serif;letter-spacing:-.06em;line-height:.85;color:rgba(255,255,255,.06);margin-top:40px;white-space:nowrap;overflow:hidden}
+@media(max-width:820px){footer .top{grid-template-columns:repeat(2,minmax(0,1fr))}footer .top>div:first-child{grid-column:1/-1}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.l{transform:translateX(-50px)}.rv.r{transform:translateX(50px)}.rv.s{transform:scale(.94)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.split .w>span{display:inline-block;transform:translateY(105%);transition:transform 1s var(--ease)}
+.split.in .w>span{transform:none}
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--coral);z-index:60;width:100%;transform-origin:0 50%;transform:scaleX(0)}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv,.split .w>span,.checks div{opacity:1!important;transform:none!important}
+  .draw{stroke-dashoffset:0!important}.fade{opacity:1!important}
+}
+
+:root[data-pal=pacific]{--blue:#0c5c5c;--deep:#04262a;--tint:#eef5f4;--line:#dbe7e5;--coral:#ff9f7a;--coral2:#ffb898;--onacc:#2b0f05;--soft:#7fd6c8;--area:rgba(127,214,200,.22);--bar:#c9e2de;--glow:#13807d;--shadow:rgba(2,30,32,.55);--ring:rgba(12,92,92,.15);--accglow:rgba(255,159,122,.55);--pri:#0c5c5c}
+:root[data-pal=graphite]{--blue:#16191f;--deep:#0b0c0f;--tint:#f3f4f6;--line:#e4e6ea;--coral:#8ecbff;--coral2:#b3dcff;--onacc:#06192b;--soft:#8ecbff;--area:rgba(142,203,255,.16);--bar:#d6d9df;--glow:#2c313b;--shadow:rgba(0,0,0,.55);--ring:rgba(22,25,31,.15);--accglow:rgba(142,203,255,.4);--pri:#16191f}
+:root[data-pal=spruce]{--blue:#1d4a3a;--deep:#0b1f18;--tint:#f1f5f1;--line:#dfe7e1;--coral:#e8d27a;--coral2:#f0de97;--onacc:#1e1a05;--soft:#a9d9b9;--area:rgba(169,217,185,.2);--bar:#cfe0d4;--glow:#2c6b54;--shadow:rgba(5,25,18,.55);--ring:rgba(29,74,58,.15);--accglow:rgba(232,210,122,.5);--pri:#1d4a3a}
+:root[data-pal=royal]{--blue:#1f2d5c;--deep:#0d1430;--tint:#f2f4f9;--line:#e1e5ef;--coral:#f2a6a0;--coral2:#f7c0bb;--onacc:#2c0c0a;--soft:#a9b9f0;--area:rgba(169,185,240,.2);--bar:#cdd5ec;--glow:#34488f;--shadow:rgba(8,12,40,.55);--ring:rgba(31,45,92,.15);--accglow:rgba(242,166,160,.5);--pri:#1f2d5c}
+[fill="#ff5a36"]{fill:var(--coral)}[stroke="#ff5a36"]{stroke:var(--coral)}[fill="#8f9cff"]{fill:var(--soft)}[stroke="#8f9cff"]{stroke:var(--soft)}[fill="#ff8a6e"]{fill:var(--coral2)}[fill="#c7ceff"]{fill:var(--soft)}[fill="rgba(58,75,255,.35)"]{fill:var(--area)}
+.brand rect{fill:var(--coral)}.brand path{stroke:var(--onacc)}
+.pal{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:6px;padding:8px 8px 8px 16px;border-radius:999px;background:rgba(15,18,20,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;font-size:13.5px;box-shadow:0 20px 40px -15px rgba(0,0,0,.5);max-width:calc(100vw - 24px);overflow-x:auto}
+.pal>span{margin-right:6px;white-space:nowrap;opacity:.75}
+.pal button{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 8px;border-radius:999px;border:0;background:transparent;color:#fff;font:600 13.5px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.pal button[aria-pressed=true]{background:rgba(255,255,255,.14)}
+.pal i{display:flex;width:26px;height:26px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.3)}
+.pal i b{flex:1}
+@media(max-width:600px){.pal button{padding:0 8px}.pal button em{display:none}.pal>span{display:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="My Priority Life home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#ff5a36"/><path d="M11 25V9h7.2c3.6 0 5.8 2 5.8 5.1s-2.2 5.1-5.8 5.1H14.6" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>My Priority Life</a>
+    <nav class="links" id="links">
+      <a href="#coverage">Coverage</a>
+      <a href="#how">How it works</a>
+      <a href="#why">Why a brokerage</a>
+      <a href="#carriers">Carriers</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="navphone" href="tel:+16175453441">(617) 545-3441</a>
+    <a class="btn coral" href="#quote">Get my quote</a>
+    <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <h1 class="split" data-split>Forty carriers. One priority. Your family.</h1>
+      <p class="lede rv d2">My Priority Life is an independent brokerage. We compare more than 40 A-rated insurers side by side and place you with the one that fits your health, budget and goals, not the one we're paid to sell.</p>
+      <div class="ctas rv d3">
+        <a class="btn coral" href="#quote">Get my free quote <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="#coverage">Explore coverage</a>
+      </div>
+      <div class="badges rv d4">
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Licensed in all 50 states</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>No-exam options</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Quotes in minutes</span>
+      </div>
+    </div>
+    <div class="rv r d2" style="position:relative">
+      <div class="engine" id="engine">
+        <div class="top"><b>Carrier comparison</b><span class="live"><i></i>Live market scan</span></div>
+        <div class="meta" id="emeta">$250,000 term, 20 years · Age 42 · Non-smoker</div>
+        <div id="rows"></div>
+        <div class="foot"><span>Best fit monthly premium</span><strong id="best">$0.00</strong></div>
+      </div>
+      <div class="float f1"><span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>Approved</b>Day-one coverage</span></div>
+      <div class="float f2"><span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><span><b>40+ carriers</b>Scanned for you</span></div>
+      <p class="sample">Illustrative rates for display only</p>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="t" id="tick"></div></div>
+
+<section class="stats">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="split" data-split>A decade of putting families first.</h2>
+      <p class="lede rv d2">We've built My Priority Life on one idea: the right policy comes from shopping the whole market, then standing beside you when it matters most.</p>
+    </div>
+    <div class="statgrid">
+      <div class="stat rv"><div class="num" data-count="50">0</div><div class="lbl">States licensed</div><div class="sub">Coast to coast coverage</div></div>
+      <div class="stat rv d1"><div class="num" data-count="10" data-suf="+">0</div><div class="lbl">Years in business</div><div class="sub">Steady through every market</div></div>
+      <div class="stat rv d2"><div class="num" data-count="10000" data-suf="+">0</div><div class="lbl">Clients helped</div><div class="sub">Families, couples and retirees</div></div>
+      <div class="stat rv d3"><div class="num" data-count="100" data-pre="$" data-suf="M+">0</div><div class="lbl">Coverage placed</div><div class="sub">In death benefit protection</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="products" id="coverage">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kicker rv">Coverage</div><h2 class="split" data-split>Protection for every stage of life.</h2></div>
+      <p class="lede rv d2" style="max-width:420px">Four core paths. Pick one to see how it works, or let us match you in a single call.</p>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="prod" id="final-expense">
+  <div class="wrap grid">
+    <div>
+      <div class="kicker rv">Final expense whole life</div>
+      <h2 class="split" data-split>Leave love behind, not bills.</h2>
+      <p class="lede rv d1">Small whole life policies built to cover funeral costs, medical bills and final debts. Simple health questions, fast approvals and coverage that never expires.</p>
+      <div class="facts rv d2"><div><small>Typical ages</small><b>50 to 85</b></div><div><small>Coverage</small><b>$5k to $50k</b></div><div><small>Medical exam</small><b>None</b></div></div>
+      <ul class="points rv d3">
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span><b>Premiums locked for life.</b> Your rate never goes up as you age.</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span><b>Day-one and graded plans.</b> Options even with diabetes, COPD or a past heart event.</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span><b>Paid fast to your family.</b> Claims typically settle within days, not months.</span></li>
+      </ul>
+      <a class="btn dark rv d4" href="#quote">Price final expense <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="vis rv s">
+      <div class="cap"><span>Approval checklist</span><span>No exam</span></div>
+      <div class="big">Covered in one call.</div>
+      <div class="checks">
+        <div><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></i><span>Health questions<br><small>About 10 minutes over the phone</small></span></div>
+        <div><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></i><span>Carrier match<br><small>Best price for your health profile</small></span></div>
+        <div><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></i><span>E-signature<br><small>Sign from your phone</small></span></div>
+        <div><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></i><span>Decision<br><small>Often same day</small></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="prod flip" id="whole-life">
+  <div class="wrap grid">
+    <div>
+      <div class="kicker rv">Whole life</div>
+      <h2 class="split" data-split>Permanent protection that builds value.</h2>
+      <p class="lede rv d1">Lifelong coverage with a guaranteed death benefit and cash value that grows every year, tax-deferred. A foundation you can borrow against and pass on.</p>
+      <div class="facts rv d2"><div><small>Coverage length</small><b>Lifetime</b></div><div><small>Cash value</small><b>Guaranteed growth</b></div><div><small>Premiums</small><b>Level</b></div></div>
+      <ul class="points rv d3">
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span><b>Guaranteed cash value.</b> Builds on a set schedule, never drops with the market.</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span><b>Policy loans.</b> Access your cash for any reason, on your terms.</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span><b>Legacy and estate planning.</b> A tax-free benefit for the people you love.</span></li>
+      </ul>
+      <a class="btn dark rv d4" href="#quote">Price whole life <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="vis rv s">
+      <div class="cap"><span>Cash value over time</span><span>Illustrative</span></div>
+      <div class="big">Grows every year.</div>
+      <svg class="chart" viewBox="0 0 400 250" aria-label="Cash value rising steadily toward the death benefit line">
+        <line x1="0" y1="40" x2="400" y2="40" stroke="#ff5a36" stroke-width="2" stroke-dasharray="6 6" class="fade"/>
+        <text x="0" y="30" fill="#ff8a6e" font-size="13" class="fade">Death benefit</text>
+        <path d="M0 210 C80 200 160 170 240 120 S360 50 400 44 L400 220 L0 220Z" fill="rgba(58,75,255,.35)" class="fade"/>
+        <path d="M0 210 C80 200 160 170 240 120 S360 50 400 44" fill="none" stroke="#8f9cff" stroke-width="4" stroke-linecap="round" class="draw" style="--len:520"/>
+        <g fill="rgba(255,255,255,.55)" font-size="12"><text x="0" y="238">Year 1</text><text x="180" y="238">Year 20</text><text x="355" y="238">Age 100</text></g>
+      </svg>
+      <div class="legend"><span><i style="background:var(--soft)"></i>Cash value</span><span><i style="background:var(--coral)"></i>Guaranteed benefit</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="prod" id="iul">
+  <div class="wrap grid">
+    <div>
+      <div class="kicker rv">Indexed universal life</div>
+      <h2 class="split" data-split>Market-linked growth with a floor.</h2>
+      <p class="lede rv d1">IUL credits interest based on a market index like the S&amp;P 500, with a 0% floor so your cash value doesn't lose ground when the market falls. Flexible premiums and tax-advantaged access for retirement.</p>
+      <div class="facts rv d2"><div><small>Upside</small><b>Index-linked</b></div><div><small>Downside</small><b>0% floor</b></div><div><small>Premiums</small><b>Flexible</b></div></div>
+      <ul class="points rv d3">
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span><b>Tax-advantaged retirement income.</b> Draw through policy loans when structured properly.</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span><b>Living benefits.</b> Many policies pay out early for chronic or critical illness.</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span><b>Designed for you.</b> We build each illustration across multiple carriers to compare caps and costs.</span></li>
+      </ul>
+      <a class="btn dark rv d4" href="#quote">See an IUL illustration <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="vis rv s">
+      <div class="cap"><span>Index year vs. your credit</span><span>Illustrative</span></div>
+      <div class="big">Gains in. Losses out.</div>
+      <svg class="chart" id="iulchart" viewBox="0 0 400 230" aria-label="Bars show market years up and down; credited interest never drops below zero"></svg>
+      <div class="legend"><span><i style="background:rgba(255,255,255,.25)"></i>Index return</span><span><i style="background:var(--soft)"></i>Credited to policy</span><span><i style="background:var(--coral)"></i>0% floor</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="prod flip" id="term">
+  <div class="wrap grid">
+    <div>
+      <div class="kicker rv">Term life</div>
+      <h2 class="split" data-split>The most coverage for the least cost.</h2>
+      <p class="lede rv d1">Pure protection for the years that matter most: while the mortgage is open, the kids are home and your income is the plan. Many options convert to permanent coverage later.</p>
+      <div class="facts rv d2"><div><small>Terms</small><b>10 to 40 years</b></div><div><small>Coverage</small><b>$100k to $5M+</b></div><div><small>Exam</small><b>Often optional</b></div></div>
+      <ul class="points rv d3">
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span><b>Mortgage protection.</b> Keep the house paid off if the unexpected happens.</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span><b>Return of premium options.</b> Get your premiums back if you outlive the term.</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span><b>Convertible.</b> Switch to permanent coverage without a new exam.</span></li>
+      </ul>
+      <a class="btn dark rv d4" href="#quote">Price term life <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="vis rv s">
+      <div class="cap"><span>Your protection window</span><span>Illustrative</span></div>
+      <div class="big">Covered when it counts.</div>
+      <svg class="chart" viewBox="0 0 400 220" aria-label="Coverage stays level for the full term while the mortgage balance falls">
+        <rect x="0" y="40" width="300" height="140" rx="10" fill="rgba(58,75,255,.35)" class="fade"/>
+        <path d="M0 40 H300" stroke="#8f9cff" stroke-width="4" stroke-linecap="round" class="draw" style="--len:300"/>
+        <path d="M0 60 C90 80 200 130 300 178" fill="none" stroke="#ff5a36" stroke-width="3" stroke-dasharray="7 7" class="fade"/>
+        <text x="12" y="30" fill="#c7ceff" font-size="13" class="fade">Level death benefit</text>
+        <text x="170" y="112" fill="#ff8a6e" font-size="13" class="fade">Mortgage balance</text>
+        <g fill="rgba(255,255,255,.55)" font-size="12"><text x="0" y="205">Today</text><text x="140" y="205">Year 10</text><text x="270" y="205">Year 20</text></g>
+      </svg>
+      <div class="legend"><span><i style="background:var(--soft)"></i>Coverage</span><span><i style="background:var(--coral)"></i>Debt it protects</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="kicker rv" style="color:var(--soft)">How it works</div>
+    <h2 class="split" data-split>Three steps to the right policy.</h2>
+    <p class="lede rv d1">No pressure, no runaround. A licensed advisor does the shopping and the paperwork for you.</p>
+    <div class="steps">
+      <div class="track"><i></i></div>
+      <div class="step rv d1"><div class="orb"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M4 5h16v11H8l-4 4z"/></svg></div><h3>Tell us about you</h3><p>A short conversation about your family, health and budget. Takes about 15 minutes.</p></div>
+      <div class="step rv d2"><div class="orb"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div><h3>We shop 40+ carriers</h3><p>We compare underwriting and pricing across the market to find the carrier most likely to approve you at the best rate.</p></div>
+      <div class="step rv d3"><div class="orb"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></div><h3>You're covered</h3><p>Apply and e-sign from your phone. We stay with you for reviews, beneficiary changes and claims.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap grid">
+    <div>
+      <div class="kicker rv">Why a brokerage</div>
+      <h2 class="split" data-split>More choices means a better price.</h2>
+      <p class="lede rv d1" style="margin-top:22px">A captive agent can only sell one company's policies. As an independent brokerage, we work for you, so if one carrier declines you or prices you high, another often won't.</p>
+    </div>
+    <div class="cmp">
+      <div class="rv"><div class="h"><span>Captive agent</span><span>1 carrier</span></div><div class="cbar" style="--w:6%"><i></i></div></div>
+      <div class="rv d1"><div class="h"><span>Typical independent agent</span><span>5 to 10 carriers</span></div><div class="cbar" style="--w:22%"><i></i></div></div>
+      <div class="rv d2"><div class="h"><span>My Priority Life</span><span>40+ carriers</span></div><div class="cbar us" style="--w:100%"><i>Every major name, one call</i></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="carriers" id="carriers">
+  <div class="wrap head">
+    <div class="kicker rv">Our carrier partners</div>
+    <h2 class="split" data-split>Backed by the biggest names in life insurance.</h2>
+    <p class="lede rv d1">We're appointed with more than 40 highly rated insurers, so your policy is always backed by a company built to last.</p>
+  </div>
+  <div class="marq rv"><div class="t" id="m1"></div></div>
+  <div class="marq rev rv d1"><div class="t" id="m2"></div></div>
+  <p class="more rv">And dozens more across final expense, whole life, IUL, term and annuities.</p>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap grid">
+    <div>
+      <div class="kicker rv">FAQ</div>
+      <h2 class="split" data-split>Straight answers.</h2>
+      <p class="lede rv d1" style="margin-top:22px">Still wondering? A licensed advisor will walk you through it with no obligation.</p>
+    </div>
+    <div class="rv d1" id="faqs"></div>
+  </div>
+</section>
+
+<section class="cta" id="quote">
+  <div class="wrap grid">
+    <div>
+      <h2 class="split" data-split>Your family deserves a priority.</h2>
+      <p class="lede rv d1">Tell us a little about you and a licensed advisor will come back with side-by-side quotes, usually within one business day.</p>
+      <div class="contact rv d2">
+        <a class="btn ghost" href="tel:+16175453441" style="justify-self:start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call (617) 545-3441</a>
+        <span>Email and office hours will go here.</span>
+      </div>
+    </div>
+    <form id="form" class="rv r d1" novalidate>
+      <h3>Get my free quote</h3>
+      <label>First name<input id="f-first" name="first" autocomplete="given-name" required></label>
+      <label>Last name<input id="f-last" name="last" autocomplete="family-name"></label>
+      <label>Phone<input id="f-phone" name="phone" type="tel" autocomplete="tel" required></label>
+      <label>Email<input id="f-email" name="email" type="email" autocomplete="email"></label>
+      <label>State<select id="f-state" name="state"></select></label>
+      <label>Coverage interest<select id="f-type" name="type"><option>Final expense</option><option>Whole life</option><option>Indexed universal life</option><option>Term life</option><option>Not sure yet</option></select></label>
+      <button class="btn coral" type="submit">Get my quote <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <div class="ok" id="ok" role="status">Thanks! This preview doesn't send yet. On the live site, this form will go straight to your CRM.</div>
+      <p class="fine">By submitting, you agree to be contacted by a licensed agent by phone, text or email. Consent is not a condition of purchase.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <a class="brand" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#ff5a36"/><path d="M11 25V9h7.2c3.6 0 5.8 2 5.8 5.1s-2.2 5.1-5.8 5.1H14.6" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>My Priority Life</a>
+        <p style="max-width:34ch">An independent life insurance brokerage serving families in all 50 states.</p>
+      </div>
+      <div><h4>Coverage</h4><ul><li><a href="#final-expense">Final expense</a></li><li><a href="#whole-life">Whole life</a></li><li><a href="#iul">Indexed universal life</a></li><li><a href="#term">Term life</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#how">How it works</a></li><li><a href="#why">Why a brokerage</a></li><li><a href="#carriers">Carriers</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h4>Get started</h4><ul><li><a href="#quote">Free quote</a></li><li><a href="#quote">Talk to an advisor</a></li><li><a href="tel:+16175453441">(617) 545-3441</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <p>My Priority Life is an independent insurance agency. Products and availability vary by state and carrier. Coverage is subject to underwriting approval and the terms of the policy issued. Indexed universal life is not an investment in the stock market; index-linked interest is subject to caps, participation rates and policy charges. Policy loans and withdrawals reduce cash value and death benefit and may have tax consequences. Carrier names and logos are trademarks of their respective owners and are shown to identify companies we're appointed with.</p>
+      <p>Agency license and NPN numbers go here. © <span id="yr"></span> My Priority Life. All rights reserved.</p>
+    </div>
+    <div class="mega" aria-hidden="true">My Priority Life</div>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const ic={
+  fe:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>',
+  wl:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+  iul:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>',
+  t:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg>'
+};
+const prods=[
+  ['final-expense','fe','Final expense','Ages 50 to 85','Simple whole life to cover funeral costs and final bills. No exam.'],
+  ['whole-life','wl','Whole life','Lifetime','Guaranteed coverage and cash value that grows every year.'],
+  ['iul','iul','Indexed universal life','Growth + protection','Market-linked growth with a 0% floor and tax-advantaged access.'],
+  ['term','t','Term life','10 to 40 years','The most coverage per dollar for your family\'s working years.']
+];
+$('#cards').innerHTML=prods.map((p,i)=>`<a class="card rv d${i+1}" href="#${p[0]}"><span class="for">${p[3]}</span><span class="ic">${ic[p[1]]}</span><h3>${p[2]}</h3><p>${p[4]}</p><span class="go">Learn more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>`).join('');
+
+const tickItems=['Final expense','Whole life','Indexed universal life','Term life','Mortgage protection','40+ carriers','All 50 states','No-exam options'];
+const tk=tickItems.map(t=>`<span>${t}</span>`).join('');
+$('#tick').innerHTML=tk+tk;
+
+/* carriers: wordmarks styled per brand; swap for real logo files in /logos when available */
+const C=[
+ ['Mutual of Omaha','Mutual','of Omaha','#00539b'],['Transamerica','TRANSAMERICA','','#d6001c'],['Americo','Americo','','#00447c'],
+ ['American Amicable','American','Amicable','#1b365d'],['Aetna','aetna','','#7d3f98'],['Aflac','Aflac','','#00a7e1'],
+ ['Corebridge Financial','Corebridge','Financial','#0b2c5f'],['American National','American','National','#003a70'],['Athene','ATHENE','','#00594f'],
+ ['Columbus Life','Columbus','Life','#00467f'],['Ethos','ethos','','#1a1a1a'],['F&G','F&G','','#00205b'],
+ ['Foresters Financial','Foresters','Financial','#00703c'],['Global Atlantic','Global','Atlantic','#002d72'],['John Hancock','John','Hancock','#00a758'],
+ ['Lafayette Life','Lafayette','Life','#00447c'],['Liberty Bankers Life','Liberty Bankers','Life','#a6192e'],['Lincoln Financial','Lincoln','Financial Group','#a6192e'],
+ ['Nassau Financial','Nassau','Financial Group','#0a3161'],['National Life Group','National Life','Group','#00467f'],['North American','North American','Company','#002f6c'],
+ ['Royal Neighbors','Royal Neighbors','of America','#5b2c86'],['United Home Life','United Home','Life','#003b71'],['SBLI','SBLI','','#0067b1']
+];
+const logo=c=>`<div class="logo" title="${c[0]}"><div class="wm" style="color:${c[3]}"><div style="font:800 ${c[2]?22:27}px 'Schibsted Grotesk',sans-serif;letter-spacing:-.03em">${c[1]}</div>${c[2]?`<div style="font:600 13px Inter,sans-serif;opacity:.8;margin-top:3px">${c[2]}</div>`:''}</div></div>`;
+const half=Math.ceil(C.length/2), a=C.slice(0,half).map(logo).join(''), b=C.slice(half).map(logo).join('');
+$('#m1').innerHTML=a+a; $('#m2').innerHTML=b+b;
+
+const faqs=[
+ ['How much does life insurance cost?','It depends on age, health, coverage amount and type. Term is usually the least expensive per dollar of coverage; final expense plans often run less than a daily cup of coffee. Because we compare 40+ carriers, we find the lowest price you qualify for.'],
+ ['Do I need a medical exam?','Often not. Many of our carriers offer simplified-issue and no-exam policies that approve on health questions alone, sometimes the same day.'],
+ ['Can I get coverage if I\'ve been declined before?','Frequently, yes. Each carrier underwrites differently. A condition one company declines, another may approve at a standard rate. That\'s the advantage of a brokerage.'],
+ ['What\'s the difference between whole life and IUL?','Whole life offers guaranteed cash value growth and level premiums. IUL links growth to a market index with a 0% floor and flexible premiums, which suits people focused on long-term accumulation.'],
+ ['Do you charge a fee?','No. Our service is free to you. We are paid by the carrier you choose, and the price is the same as going direct.'],
+ ['Which states do you serve?','We\'re licensed in all 50 states, and we handle everything by phone and e-signature, so it doesn\'t matter where you live.']
+];
+const plus='<span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></span>';
+$('#faqs').innerHTML=faqs.map((f,i)=>`<details${i?'':' open'}><summary>${f[0]}${plus}</summary><p>${f[1]}</p></details>`).join('');
+
+const states='AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ');
+$('#f-state').innerHTML='<option value="">Select</option>'+states.map(s=>`<option>${s}</option>`).join('');
+$('#yr').textContent=new Date().getFullYear();
+
+/* IUL chart */
+const iul=$('#iulchart'); const yrs=[12,-8,18,6,-15,22,9,-4,14,10]; const cap=11;
+const bw=400/yrs.length, zero=150;
+iul.innerHTML=yrs.map((v,i)=>{const h=Math.abs(v)*4.4, x=i*bw+6, cr=Math.max(0,Math.min(v,cap)), ch=cr*4.4;
+ return `<rect x="${x}" y="${v>0?zero-h:zero}" width="${bw/2-6}" height="${h}" rx="4" fill="rgba(255,255,255,.22)" class="fade" style="transition-delay:${.3+i*.06}s"/>`+
+ `<rect x="${x+bw/2-4}" y="${zero-ch}" width="${bw/2-6}" height="${Math.max(ch,3)}" rx="4" fill="${cr?'#8f9cff':'#ff5a36'}" class="fade" style="transition-delay:${.6+i*.06}s"/>`}).join('')+
+ `<line x1="0" y1="${zero}" x2="400" y2="${zero}" stroke="#ff5a36" stroke-width="2" class="draw" style="--len:400"/><text x="400" y="${zero+20}" text-anchor="end" fill="#ff8a6e" font-size="12" class="fade">0% floor</text>`;
+
+/* hero engine */
+const quotes=[['Banner Life',.82],['Protective',.88],['Mutual of Omaha',.91],['Transamerica',1],['John Hancock',.96]];
+const scen=[['$250,000 term, 20 years · Age 42 · Non-smoker',27.4],['$15,000 final expense · Age 67 · Non-smoker',58.9],['$500,000 term, 30 years · Age 35 · Non-smoker',31.6]];
+let si=0;
+function run(){
+  const [meta,base]=scen[si%scen.length]; si++;
+  $('#emeta').textContent=meta;
+  const sh=quotes.map(q=>[q[0],q[1]*(0.94+Math.random()*.12)]).sort((x,y)=>x[1]-y[1]);
+  const max=sh[sh.length-1][1];
+  $('#rows').innerHTML=sh.map((q,i)=>`<div class="row${i?'':' best'}"><span class="n">${q[0]}${i?'':'<span class="tag">Best fit</span>'}</span><span class="bar"><i data-w="${(q[1]/max*100).toFixed(1)}"></i></span><span class="p">$${(base*q[1]).toFixed(2)}</span></div>`).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#rows .bar i').forEach((b,i)=>{b.style.transitionDelay=i*.12+'s';b.style.width=b.dataset.w+'%'})));
+  count($('#best'),base*sh[0][1],v=>'$'+v.toFixed(2),1200);
+}
+function count(el,to,fmt,dur){const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/dur),e=1-(1-k)**3;el.textContent=fmt(to*e);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+run(); if(!still) setInterval(run,5200);
+
+/* split headings */
+document.querySelectorAll('[data-split]').forEach(h=>{
+  h.innerHTML=h.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w"><span style="transition-delay:${i*.06}s">${w}</span></span>`).join(' ');
+});
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
+  e.target.querySelectorAll?.('[data-count]').forEach(n=>{});
+  if(e.target.dataset.count){const n=e.target,to=+n.dataset.count,pre=n.dataset.pre||'',suf=n.dataset.suf||'';count(n,to,v=>pre+Math.round(v).toLocaleString()+suf,1800)}
+}}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv,[data-split],.vis,.how,.cmp>div,[data-count]').forEach(el=>io.observe(el));
+
+/* header + progress */
+const hdr=$('#hdr'),prog=$('#prog');
+const onScroll=()=>{const y=scrollY;hdr.classList.toggle('solid',y>40);const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${h>0?y/h:0})`};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* menu */
+const menu=$('#menu'),links=$('#links');
+menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
+
+/* form */
+$('#form').addEventListener('submit',e=>{e.preventDefault();
+  const f=e.target; if(!$('#f-first').value.trim()||!$('#f-phone').value.trim()){($('#f-first').value.trim()?$('#f-phone'):$('#f-first')).focus();return}
+  $('#ok').style.display='block';
+});
+}
+</script>
+</body>
+</html>
