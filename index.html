@@ -150,7 +150,8 @@ header.solid{background:rgba(255,255,255,.86);backdrop-filter:saturate(1.6) blur
 /* products overview */
 .products{padding:110px 0}
 .products .head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:48px}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.cards .card{padding:24px 22px}.cards .card .for{top:24px;right:22px}
 .card{position:relative;display:flex;flex-direction:column;min-height:360px;padding:26px;border-radius:var(--r);background:var(--tint);text-decoration:none;overflow:hidden;transition:transform .5s var(--ease),background .5s,color .5s}
 .card .ic{width:54px;height:54px;border-radius:16px;background:#fff;color:var(--blue);display:grid;place-items:center;margin-bottom:auto;transition:.5s var(--ease)}
 .card h3{margin:28px 0 10px}
@@ -160,8 +161,24 @@ header.solid{background:rgba(255,255,255,.86);backdrop-filter:saturate(1.6) blur
 .card:hover{background:var(--blue);color:#fff;transform:translateY(-6px)}
 .card:hover p,.card:hover .go,.card:hover .for{color:rgba(255,255,255,.85)}
 .card:hover .ic{background:rgba(255,255,255,.14);color:#fff;transform:rotate(-8deg) scale(1.06)}
-@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1180px){.cards{grid-template-columns:repeat(6,minmax(0,1fr))}.cards .card{grid-column:span 2}.cards .card:nth-child(n+4){grid-column:span 3}}
+@media(max-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cards .card,.cards .card:nth-child(n+4){grid-column:auto}.cards .card:last-child{grid-column:1/-1}}
 @media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}.card{min-height:280px}}
+/* mortgage protection payoff card */
+.payoff{margin-top:auto;display:grid;gap:12px}
+.payoff .bal{padding:18px 20px;border-radius:18px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.payoff .bal .h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;color:rgba(255,255,255,.7);margin-bottom:12px}
+.payoff .bal .h b{font:700 22px "Schibsted Grotesk",sans-serif;color:#fff;letter-spacing:-.02em;transition:opacity .4s}
+.payoff .meter{position:relative;height:12px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.payoff .meter span{position:absolute;inset:0;border-radius:99px;background:rgba(255,255,255,.55);transform-origin:right;transition:transform 1.8s .5s var(--ease)}
+.in .payoff .meter span{transform:scaleX(0)}
+.payoff .paid{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-weight:600;font-size:14px;color:var(--coral);opacity:0;transform:translateY(6px);transition:.6s 2s var(--ease)}
+.in .payoff .paid{opacity:1;transform:none}
+.payoff .ln{display:flex;justify-content:space-between;gap:12px;padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.08);font-size:15px;color:rgba(255,255,255,.75);opacity:0;transform:translateX(24px);transition:.7s var(--ease)}
+.payoff .ln b{color:#fff;font-weight:600}
+.payoff .ln.tot{border:0;color:#fff;font-weight:600}.payoff .ln.tot b{color:var(--coral);font:700 20px "Schibsted Grotesk",sans-serif}
+.in .payoff .ln{opacity:1;transform:none}
+.payoff .ln:nth-of-type(2){transition-delay:.25s}.payoff .ln:nth-of-type(3){transition-delay:.5s}.payoff .ln:nth-of-type(4){transition-delay:2.2s}
 
 /* product detail */
 .prod{padding:120px 0;border-top:1px solid var(--line);position:relative}
@@ -387,6 +404,7 @@ footer .legal{padding-top:30px;font-size:12.5px;line-height:1.7;color:rgba(255,2
           <a href="/whole-life/" role="menuitem"><b>Whole life</b><small>Guaranteed, lifelong</small></a>
           <a href="/iul/" role="menuitem"><b>Indexed universal life</b><small>Growth with a 0% floor</small></a>
           <a href="/term/" role="menuitem"><b>Term life</b><small>Most coverage per dollar</small></a>
+          <a href="/mortgage-protection/" role="menuitem"><b>Mortgage protection</b><small>Keep the family home</small></a>
         </div>
       </div>
       <a href="#how">How it works</a>
@@ -450,7 +468,7 @@ footer .legal{padding-top:30px;font-size:12.5px;line-height:1.7;color:rgba(255,2
   <div class="wrap">
     <div class="head">
       <div><div class="kicker rv">Coverage</div><h2 class="split" data-split>Protection for every stage of life.</h2></div>
-      <p class="lede rv d2" style="max-width:420px">Four core paths. Pick one to see how it works, or let us match you in a single call.</p>
+      <p class="lede rv d2" style="max-width:420px">Five ways to protect the people you love. Pick one to see how it works, or let us match you in a single call.</p>
     </div>
     <div class="cards" id="cards"></div>
   </div>
@@ -565,6 +583,33 @@ footer .legal{padding-top:30px;font-size:12.5px;line-height:1.7;color:rgba(255,2
   </div>
 </section>
 
+<section class="prod" id="mortgage-protection">
+  <div class="wrap grid">
+    <div>
+      <div class="kicker rv">Mortgage protection</div>
+      <h2 class="split" data-split>Keep the roof over their heads.</h2>
+      <p class="lede rv d1">Your home is where your family's life happens. Mortgage protection makes sure that if something happens to you, the house can be paid off and your family gets to stay, with breathing room to grieve and regroup instead of scrambling to make the next payment.</p>
+      <div class="facts rv d2"><div><small>Paid to</small><b>Your family</b></div><div><small>Built around</small><b>Your mortgage</b></div><div><small>Plans</small><b>Fully custom</b></div></div>
+      <ul class="points rv d3">
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span><b>Fully customizable.</b> Term coverage that lasts exactly as long as your mortgage, or permanent coverage that stays after the house is paid off.</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span><b>Your family decides.</b> The benefit goes to the people you choose, not the lender, so they can pay off the home or keep it and use the money where it's needed most.</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span><b>Living benefits.</b> Many plans let you access part of your benefit early after a qualifying terminal, chronic or critical illness.</span></li>
+      </ul>
+      <div class="rv d4" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn dark" href="#quote">Protect my home <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghostd" href="/mortgage-protection/">Full mortgage protection guide</a></div>
+    </div>
+    <div class="vis rv s">
+      <div class="cap"><span>If the unexpected happens</span><span>Illustrative</span></div>
+      <div class="big">The house stays home.</div>
+      <div class="payoff">
+        <div class="bal"><div class="h"><span>Mortgage balance</span><b id="mpbal">$318,000</b></div><div class="meter"><span></span></div><div class="paid"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Paid in full. Your family stays.</div></div>
+        <div class="ln"><span>Coverage paid to your family</span><b>$400,000</b></div>
+        <div class="ln"><span>Mortgage paid off</span><b>&minus;$318,000</b></div>
+        <div class="ln tot"><span>Breathing room left over</span><b>$82,000</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="how" id="how">
   <div class="wrap">
     <div class="kicker rv" style="color:var(--soft)">How it works</div>
@@ -669,7 +714,7 @@ footer .legal{padding-top:30px;font-size:12.5px;line-height:1.7;color:rgba(255,2
       <label>Phone<input id="f-phone" name="phone" type="tel" autocomplete="tel" required></label>
       <label>Email<input id="f-email" name="email" type="email" autocomplete="email"></label>
       <label>State<select id="f-state" name="state"></select></label>
-      <label>Coverage interest<select id="f-type" name="type"><option>Final expense</option><option>Whole life</option><option>Indexed universal life</option><option>Term life</option><option>Review my current policy</option><option>Not sure yet</option></select></label>
+      <label>Coverage interest<select id="f-type" name="type"><option>Final expense</option><option>Whole life</option><option>Indexed universal life</option><option>Term life</option><option>Mortgage protection</option><option>Review my current policy</option><option>Not sure yet</option></select></label>
       <label class="sms full"><input type="checkbox" id="f-sms" name="sms_consent" value="Yes"><span>Yes, text me about my quote and coverage. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out or HELP for help. Optional.</span></label>
       <button class="btn coral" type="submit">Get my quote <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
@@ -687,7 +732,7 @@ footer .legal{padding-top:30px;font-size:12.5px;line-height:1.7;color:rgba(255,2
         <a class="brand" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#ff5a36"/><path d="M11 25V9h7.2c3.6 0 5.8 2 5.8 5.1s-2.2 5.1-5.8 5.1H14.6" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>My Priority Life</a>
         <p style="max-width:34ch">An independent life insurance brokerage serving families in all 50 states.</p>
       </div>
-      <div><h4>Coverage</h4><ul><li><a href="/final-expense/">Final expense</a></li><li><a href="/whole-life/">Whole life</a></li><li><a href="/iul/">Indexed universal life</a></li><li><a href="/term/">Term life</a></li><li><a href="/riders/">Riders and living benefits</a></li><li><a href="#review">Free policy review</a></li></ul></div>
+      <div><h4>Coverage</h4><ul><li><a href="/final-expense/">Final expense</a></li><li><a href="/whole-life/">Whole life</a></li><li><a href="/iul/">Indexed universal life</a></li><li><a href="/term/">Term life</a></li><li><a href="/mortgage-protection/">Mortgage protection</a></li><li><a href="/riders/">Riders and living benefits</a></li><li><a href="#review">Free policy review</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="#how">How it works</a></li><li><a href="#why">Why a brokerage</a></li><li><a href="#carriers">Carriers</a></li><li><a href="#faq">FAQ</a></li></ul></div>
       <div><h4>Get started</h4><ul><li><a href="#quote">Free quote</a></li><li><a href="#quote">Talk to an advisor</a></li><li><a href="tel:+16175453441">(617) 545-3441</a></li><li><a href="mailto:info@myprioritylife.com">info@myprioritylife.com</a></li><li style="opacity:.75;font-size:14px;line-height:1.5">Mon–Fri 8 AM–7 PM ET<br>Sat 10 AM–5 PM ET</li></ul></div>
     </div>
@@ -706,15 +751,22 @@ const ic={
   fe:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>',
   wl:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
   iul:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>',
-  t:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg>'
+  t:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>',
+  mp:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9H3z"/><path d="M12 17.5s-3.2-1.9-3.2-4.1a1.8 1.8 0 0 1 3.2-1.1 1.8 1.8 0 0 1 3.2 1.1c0 2.2-3.2 4.1-3.2 4.1z"/></svg>'
 };
 const prods=[
   ['final-expense','fe','Final expense','Ages 50 to 85','Simple whole life to cover funeral costs and final bills. No exam.'],
   ['whole-life','wl','Whole life','Lifetime','Guaranteed coverage and cash value that grows every year.'],
   ['iul','iul','Indexed universal life','Growth + protection','Market-linked growth with a 0% floor and tax-advantaged access.'],
-  ['term','t','Term life','10 to 40 years','The most coverage per dollar for your family\'s working years.']
+  ['term','t','Term life','10 to 40 years','The most coverage per dollar for your family\'s working years.'],
+  ['mortgage-protection','mp','Mortgage protection','Your home','Keep the house paid for and your family in it, built around your mortgage.']
 ];
-$('#cards').innerHTML=prods.map((p,i)=>`<a class="card rv d${i+1}" href="#${p[0]}"><span class="for">${p[3]}</span><span class="ic">${ic[p[1]]}</span><h3>${p[2]}</h3><p>${p[4]}</p><span class="go">Learn more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>`).join('');
+$('#cards').innerHTML=prods.map((p,i)=>`<a class="card rv d${Math.min(i+1,4)}" href="#${p[0]}"><span class="for">${p[3]}</span><span class="ic">${ic[p[1]]}</span><h3>${p[2]}</h3><p>${p[4]}</p><span class="go">Learn more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>`).join('');
+
+/* mortgage payoff card: balance counts down to $0 as the bar empties */
+{const el=document.getElementById('mpbal');if(el){const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const ob=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;ob.disconnect();if(still){el.textContent='$0';return}
+  setTimeout(()=>{const t0=performance.now(),st=t=>{const k=Math.min(1,(t-t0)/1800),e=1-(1-k)**3;el.textContent='$'+Math.round(318000*(1-e)).toLocaleString();if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)},500)},{threshold:.35});ob.observe(el.closest('.vis'))}}
 
 const tickItems=['Final expense','Whole life','Indexed universal life','Term life','Mortgage protection','Free policy reviews','40+ carriers','All 50 states','No-exam options'];
 const tk=tickItems.map(t=>`<span>${t}</span>`).join('');

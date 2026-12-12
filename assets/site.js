@@ -31,13 +31,13 @@ const I={
  lock:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
  home:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9H3z"/></svg>'
 };
-const N={fe:'Final expense',wl:'Whole life',iul:'IUL',term:'Term'};
+const N={fe:'Final expense',wl:'Whole life',iul:'IUL',term:'Term',mp:'Mortgage protection'};
 /* Living benefits only (Josh, 2026-12-11). Full rider list is in /archive/riders-full.js.
    Whole life and final expense show terminal illness only. */
 const R=[
- ['terminal','heart','Terminal illness benefit','Get part of your death benefit early if you are diagnosed with a terminal illness, typically with 12 to 24 months to live.','Example: a $500,000 policy could advance a large share of the benefit to cover treatment, travel or bills while you are still here.',['iul','wl','term','fe']],
- ['chronic','pulse','Chronic illness benefit','Access part of the death benefit if you cannot perform 2 of 6 activities of daily living, such as bathing or dressing, or have severe cognitive impairment.','Pays out monthly or as a lump sum to help with home care, often at no upfront cost.',['iul','term']],
- ['critical','bolt','Critical illness benefit','Unlock a portion of your benefit after a qualifying heart attack, stroke, invasive cancer, major organ transplant and other listed conditions.','Example: after a heart attack, money for the mortgage while you recover and can\'t work.',['iul','term']]
+ ['terminal','heart','Terminal illness benefit','Get part of your death benefit early if you are diagnosed with a terminal illness, typically with 12 to 24 months to live.','Example: a $500,000 policy could advance a large share of the benefit to cover treatment, travel or bills while you are still here.',['iul','wl','term','fe','mp']],
+ ['chronic','pulse','Chronic illness benefit','Access part of the death benefit if you cannot perform 2 of 6 activities of daily living, such as bathing or dressing, or have severe cognitive impairment.','Pays out monthly or as a lump sum to help with home care, often at no upfront cost.',['iul','term','mp']],
+ ['critical','bolt','Critical illness benefit','Unlock a portion of your benefit after a qualifying heart attack, stroke, invasive cancer, major organ transplant and other listed conditions.','Example: after a heart attack, money for the mortgage while you recover and can\'t work.',['iul','term','mp']]
 ];
 const rg=$('#ridergrid');
 if(rg){const want=rg.dataset.product;const list=want?R.filter(r=>r[5].includes(want)):R;
